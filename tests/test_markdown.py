@@ -23,6 +23,11 @@ class TestQECSection:
         toc = section.generate_toc()
         assert "- [Repetition Code](#repetition-code)" in toc
 
+    def test_zoo_link(self, sample_qec_data):
+        section = QECSection(sample_qec_data, {"Repetition Code": "quantum_repetition"})
+        content = section.generate_content()
+        assert "(https://errorcorrectionzoo.org/c/quantum_repetition)" in content
+
 class TestEntangledSection:
     def test_generate_content(self, sample_entangled_data):
         section = EntangledSection(sample_entangled_data)

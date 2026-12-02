@@ -82,6 +82,8 @@ Static exports of the interactive website plots. Regenerate them with `make plot
 
 ### Repetition Code
 
+[Error Correction Zoo entry](https://errorcorrectionzoo.org/c/quantum_repetition)
+
 - [Experimental Quantum Error Correction](https://arxiv.org/abs/quant-ph/9802018) (1998) - [3,1,3], d=1 on NMR
 - [Realization of quantum error correction](https://doi.org/10.1038/nature03074) (2004) - [3,1,3], d=1 on Ion traps
 - [Demonstration of Sufficient Control for Two Rounds of Quantum Error Correction in a Solid-State Ensemble Quantum Information Processor](https://arxiv.org/abs/1108.4842) (2011) - [3,1,3], d=1 on NMR
@@ -101,11 +103,15 @@ Static exports of the interactive website plots. Regenerate them with `make plot
 
 ### [[5,1,3]] Perfect Code
 
+[Error Correction Zoo entry](https://errorcorrectionzoo.org/c/stab_5_1_3)
+
 - [Benchmarking Quantum Computers: The Five-Qubit Error Correcting Code](https://arxiv.org/abs/quant-ph/0101034) (2001) - [[5,1,3]] on NMR
 - [Experimental implementation of encoded logical qubit operations in a perfect quantum error correcting code](https://arxiv.org/abs/1208.4797) (2012) - [[5,1,3]] on NMR
 - [Experimental exploration of five-qubit quantum error correcting code with superconducting qubits](https://arxiv.org/abs/1907.04507) (2019) - [[5,1,3]] on Superconducting circuit
 
 ### Color Code
+
+[Error Correction Zoo entry](https://errorcorrectionzoo.org/c/color)
 
 - [Experimental Quantum Computations on a Topologically Encoded Qubit](https://arxiv.org/abs/1403.5426) (2014) - [[7,1,3]] on Ion traps
 - [Experimental demonstration of fault-tolerant state preparation with superconducting qubits](https://arxiv.org/abs/1705.09259) (2017) - [[4,2,2]] on Superconducting circuit
@@ -118,6 +124,8 @@ Static exports of the interactive website plots. Regenerate them with `make plot
 - [Improved quantum processor logical error rates via correction and detection](https://www.nature.com/articles/s41586-026-10628-y) (2026) - [[16,4,4]] on Ion traps, Tesseract subsystem colour code from self-dual [[16,6,4]] tesseract code (2 encoded qubits sacrificed as gauge qubits), distance 4, 4 logical qubits; one code block = 18 physical qubits (16 data + 2 reused ancillae); X and Z stabilisers measured in parallel, 8 CNOTs per weight-4 measurement pair = 64 CNOTs/round; Quantinuum H2; up to 5 rounds of post-selected fault-tolerant EC; graph states up to 12 logical qubits (cube graph = 12 logical CNOTs, 12-qubit cat = 11 logical CNOTs); acceptance >=50% (50-90%); logical error ~0.02% per round (2.1e-4/round fit); two-qubit gate count reported only per round (64 CNOTs/round), no per-experiment total tabulated; tesseract experiments from arXiv:2409.04628
 
 ### Surface Code
+
+[Error Correction Zoo entry](https://errorcorrectionzoo.org/c/surface)
 
 - [Experimental demonstration of a graph state quantum error-correction code](https://arxiv.org/abs/1404.5498) (2014) - [[4,1,2]] on Photons
 - [Repeated Quantum Error Detection in a Surface Code](https://arxiv.org/abs/1912.09410) (2020) - [[4,1,2]] on Superconducting circuit
@@ -136,6 +144,8 @@ Static exports of the interactive website plots. Regenerate them with `make plot
 - [Protecting quantum entanglement from leakage and qubit errors via repetitive parity measurements](https://arxiv.org/abs/1905.12731) (2020) - [[2,0,2]] on Superconducting circuit
 
 ### Four-qubit Code
+
+[Error Correction Zoo entry](https://errorcorrectionzoo.org/c/stab_4_2_2)
 
 - [Experimental demonstration of fault-tolerant state preparation with superconducting qubits](https://arxiv.org/abs/1705.09259) (2017) - [[4,1,2]] on Superconducting circuit
 - [Fault-tolerant quantum error detection](https://arxiv.org/abs/1611.06946) (2017) - [[4,1,2]] on Ion traps
@@ -158,15 +168,21 @@ rate and the use of teleportation flags was responsible for the additional 50% r
 
 ### Bacon-Shor Code
 
+[Error Correction Zoo entry](https://errorcorrectionzoo.org/c/bacon_shor)
+
 - [Fault-Tolerant Operation of a Quantum Error-Correction Code](https://arxiv.org/abs/2009.11482) (2020) - [[9,1,3]] on Ion traps
 - [Quantum teleportation of physical qubits into logical code-spaces](https://arxiv.org/abs/2009.06242) (2020) - [[9,1,3]] on Photons
 - [Logical computation demonstrated with a neutral atom quantum processor](https://arxiv.org/abs/2411.11822) (2024) - [[9,1,3]] on Neutral atoms
 
 ### Cluster State
 
+[Error Correction Zoo entry](https://errorcorrectionzoo.org/c/cluster_state)
+
 - [A quantum processor based on coherent transport of entangled atom arrays](https://arxiv.org/abs/2112.03923) (2021) - 1D with 12 qubits on Neutral atoms
 
 ### Carbon Code
+
+[Error Correction Zoo entry](https://errorcorrectionzoo.org/c/carbon)
 
 - [Improved quantum processor logical error rates via correction and detection](https://www.nature.com/articles/s41586-026-10628-y) (2026) - [[12,2,4]] on Ion traps, Carbon = [[12,2,4]] self-dual CSS code, concatenation of [[4,2,2]] and [[6,2,2]] (Knill C4/C6 scheme); threshold ~3%, rate 1/6 at d=4; Quantinuum H2 trapped-ion QCCD; repeated error correction (up to 3 rounds) combining correction + detection with pre- and post-selection; measured logical error 0.017% (1 round), 0.3% (2 rounds), 0.5% (3 rounds), ~0.006% per-round fit in Table 1; 4.7x-800x gain over physical baselines; two-qubit gate count is reported only per round (98 CNOTs/round, >100 physical CNOTs per EC cycle), no per-experiment total tabulated; carbon experiments from arXiv:2404.02280
 

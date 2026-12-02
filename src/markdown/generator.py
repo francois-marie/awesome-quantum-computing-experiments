@@ -74,7 +74,7 @@ class MarkdownGenerator:
         self.physical_qubits_data = self.datasets['physical_qubits']
 
         self.sections = [
-            QECSection(self.qec_data),
+            QECSection(self.qec_data, self.config.get('code_zoo_ids')),
             MSDSection(self.msd_data),
             EntangledSection(self.entangled_data),
             QubitCountSection(self.qubit_count_data),
