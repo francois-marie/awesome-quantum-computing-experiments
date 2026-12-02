@@ -45,6 +45,18 @@ code_colors:
   Bell State: "#FFC107" # Vibrant Orange
   Cluster State: "#95A5A6" # Cool Gray
 
+# Error Correction Zoo page of each QEC code: https://errorcorrectionzoo.org/c/<id>
+code_zoo_ids:
+  Repetition Code: quantum_repetition
+  "[[5,1,3]] Perfect Code": stab_5_1_3
+  Color Code: color
+  Surface Code: surface
+  Four-qubit Code: stab_4_2_2
+  Bacon-Shor Code: bacon_shor
+  Cluster State: cluster_state
+  Carbon Code: carbon
+  Steane Code: steane
+
 # Plotly specific settings
 plot_settings:
   font:
