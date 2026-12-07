@@ -86,6 +86,8 @@ export const datasets: Record<DatasetKey, Dataset> = Object.fromEntries(
 export const config = loadYaml(configRaw) as {
   platform_colors: Record<string, string>;
   code_colors: Record<string, string>;
+  /** Error Correction Zoo id per code name: https://errorcorrectionzoo.org/c/<id> */
+  code_zoo_ids?: Record<string, string>;
 };
 
 // ---------------------------------------------------------------- platforms
