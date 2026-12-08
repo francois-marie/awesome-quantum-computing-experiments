@@ -12,7 +12,7 @@ To add new experiments to the database:
 2. Add a new row with the following information:
    - Article Title
    - Link (preferably arXiv or DOI)
-   - Year
+   - Year (of the first arXiv version; the official publication year only if there is none)
    - Platform
    - Relevant measurements
    - Any additional notes
