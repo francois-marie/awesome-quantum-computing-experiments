@@ -2,7 +2,11 @@
 
 ## Data Files
 
-The project uses several CSV files to store experiment data:
+The project uses several CSV files to store experiment data.
+
+`Year` is the year the paper first appeared on arXiv (the `YYMM` of its arXiv ID), even when
+`Link` points to the journal version; a paper with no arXiv version uses the year of its
+official publication. `tests/test_years.py` checks it for arXiv links.
 
 ### 1. QEC Experiments (`data/qec_exp.csv`)
 - Article Title
