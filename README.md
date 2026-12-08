@@ -93,10 +93,10 @@ Static exports of the interactive website plots. Regenerate them with `make plot
 - [Quantum error correction in a solid-state hybrid spin register](https://arxiv.org/abs/1309.6424) (2014) - [[3,1,3]] on NV centers
 - [State preservation by repetitive error detection in a superconducting quantum circuit](https://arxiv.org/abs/1411.7403) (2014) - [3,1,3]-[5,1,5], d=1 on Superconducting circuit
 - [Detecting bit-flip errors in a logical qubit using stabilizer measurements](https://arxiv.org/abs/1411.5542) (2015) - [3,1,3], d=1 on Superconducting circuit
-- [Repeated quantum error correction on a continuously encoded qubit by real-time feedback](https://arxiv.org/abs/1508.01388) (2016) - [3,1,3], d=1 on Superconducting circuit
+- [Repeated quantum error correction on a continuously encoded qubit by real-time feedback](https://arxiv.org/abs/1508.01388) (2016) - [3,1,3], d=1 on NV centers
 - [A repetition code of 15 qubits](https://arxiv.org/abs/1709.00990) (2018) - [3,1,3]-[8,1,8], d=1 on Superconducting circuit
 - [Benchmarking near-term devices with quantum error correction](https://arxiv.org/abs/2004.11037) (2020) - [3,1,3]-[22,1,22], d=1 on Superconducting circuit
-- [Exponential suppression of bit or phase flip errors with repetitive error correction](https://arxiv.org/abs/2102.06132) (2020) - [3,1,3]-[11,1,11], d=1 on Superconducting circuit
+- [Exponential suppression of bit or phase flip errors with repetitive error correction](https://arxiv.org/abs/2102.06132) (2021) - [3,1,3]-[11,1,11], d=1 on Superconducting circuit
 - [Suppressing quantum errors by scaling a surface code logical qubit](https://arxiv.org/abs/2207.06431) (2023) - [3,1,3]-[25,1,25], d=1 on Superconducting circuit, Repetition codes below threshold
 - [Hardware-efficient quantum error correction using concatenated bosonic qubits](https://arxiv.org/abs/2409.13025) (2024) - [[3,1,3]], [[5,1,5]] on Superconducting circuit, Repetition cat codes below threshold
 - [Quantum error correction below the surface code threshold](https://arxiv.org/abs/2408.13687) (2024) - [3,1,3]-[29,1,29], d=1 on Superconducting circuit, Repetition codes below threshold
@@ -154,9 +154,9 @@ Static exports of the interactive website plots. Regenerate them with `make plot
 - [Testing quantum fault tolerance on small systems](https://arxiv.org/abs/1805.05227) (2018) - [[4,2,2]] on Superconducting circuit
 - [Fault-Tolerant Logical Gates in the IBM Quantum Experience](https://arxiv.org/abs/1806.02359) (2019) - [[4,2,2]] on Superconducting circuit
 - [Error detection on quantum computers improves accuracy of chemical calculations](https://arxiv.org/abs/1910.00129) (2020) - [[4,2,2]] on Superconducting circuit
-- [Exponential suppression of bit or phase flip errors with repetitive error correction](https://arxiv.org/abs/2102.06132) (2020) - [[4,1,2]] on Superconducting circuit
 - [Resource Optimal Realization of Fault-Tolerant Quantum Circuit](https://ieeexplore.ieee.org/document/9171796) (2020) - [[4,2,2]] on Superconducting circuit
 - [Experimental Characterization of Fault-Tolerant Circuits in Small-Scale Quantum Processors](https://arxiv.org/abs/2112.04076) (2021) - [[4,2,2]] on Superconducting circuit
+- [Exponential suppression of bit or phase flip errors with repetitive error correction](https://arxiv.org/abs/2102.06132) (2021) - [[4,1,2]] on Superconducting circuit
 - [Comparative analysis of error mitigation techniques for variational quantum eigensolver implementations on IBM quantum system](https://arxiv.org/abs/2206.07907) (2022) - [[4,2,2]] on Superconducting circuit
 - [Optical demonstration of quantum fault-tolerant threshold](https://arxiv.org/abs/2012.08927) (2022) - [[4,2,2]] on Photons
 - [Encoding a magic state with beyond break-even fidelity](https://arxiv.org/abs/2305.13581) (2024) - [[4,2,2]] on Superconducting circuit
