@@ -61,9 +61,15 @@ Fill or check a row from the affiliations printed on the linked version of the p
 - `Research Group`: the first institution of the first author, in its short form (Delft,
   Innsbruck, IBM Research, Institut d'Optique, ...): one per paper, no PI or partner suffix.
   "Present address" lines don't count; a paper signed "X and Collaborators" counts as X.
-  Every other institution on the paper goes in `Institutions`.
+- `Institutions`: every institution on the paper, `; ` separated, starting with the
+  `Research Group`. Both use the same short names: `ALIASES` in
+  `scripts/fetch_research_groups.py` maps name variants and sub-units to one name
+  (QuTech → Delft, Joint Quantum Institute → Maryland, ...); add a variant there, not a
+  new spelling in the CSV.
 - `Org Type`: `industry` if the first author has a company affiliation, `mixed` if any
-  author does, `academic` otherwise (national labs count as academic).
+  author does, `academic` otherwise (national labs count as academic). Companies are
+  listed under `companies` in `config.yaml`: add a new one there, or the paper fails
+  the tests and the institutions chart shows it as academic.
 - `Country`: the most frequent country among the authors' affiliations.
 - `qec_exp.csv`'s `Research Group` column must equal this file's label for the same link,
   and each paper has a single link across all CSVs (`tests/test_research_groups.py`).

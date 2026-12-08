@@ -54,6 +54,7 @@ PLOTS = [
     ("QEC codes by platform", "qec_platform_sunburst", "qec-sunburst"),
     ("Papers per year, industry vs academia", "papers_by_org_type", "papers-by-org-type"),
     ("Top research groups", "top_research_groups", "top-research-groups"),
+    ("Top institutions, any author", "top_institutions", "top-institutions"),
     ("Platform rankings per metric (spider charts)", "rankings_radar", "/rankings"),
 ]
 

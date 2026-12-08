@@ -4,6 +4,8 @@ import csv
 import re
 from pathlib import Path
 
+import yaml
+
 DATA = Path(__file__).resolve().parent.parent / "data"
 EXPERIMENTS = ["qec_exp", "msd_exp", "entangled_state_error_exp", "physical_qubits", "qubit_count"]
 
@@ -16,6 +18,21 @@ def read(name):
 GROUPS = read("research_groups")
 BY_LINK = {r["Link"].strip(): r for r in GROUPS}
 LINKS = {r["Link"].strip() for name in EXPERIMENTS for r in read(name)}
+COMPANIES = set(yaml.safe_load((DATA.parent / "config.yaml").read_text())["companies"])
+
+
+def institutions(row):
+    return [i.strip() for i in row["Institutions"].split(";") if i.strip()]
+
+
+def test_label_is_one_of_the_institutions():
+    assert [r["Link"] for r in GROUPS if institutions(r) and r["Research Group"] not in institutions(r)] == []
+
+
+def test_org_type_matches_companies():
+    # academic exactly when no institution on the paper is a company
+    wrong = [r["Link"] for r in GROUPS if institutions(r) and (r["Org Type"] == "academic") == bool(COMPANIES & set(institutions(r)))]
+    assert wrong == []
 
 
 def test_one_row_per_paper_link():
