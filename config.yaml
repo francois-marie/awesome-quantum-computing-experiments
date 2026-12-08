@@ -33,6 +33,46 @@ org_type_colors:
   mixed: "#F59E0B"
   unknown: "#A3A3A3"
 
+# Institutions in data/research_groups.csv (short names) that are companies.
+# A paper's Org Type is "academic" exactly when none of its institutions is listed here.
+companies:
+  - Alice & Bob
+  - Alpine Quantum Technologies
+  - Amazon (AWS)
+  - Atom Computing
+  - Boeing
+  - Bruker
+  - China Telecom Quantum Information Technology Group
+  - Element Six
+  - Google DeepMind
+  - Google Quantum AI
+  - HRL Laboratories
+  - Hefei Everacq Technology
+  - Huaxin Jushu Microelectronics
+  - IBM Research
+  - Infleqtion
+  - IonQ
+  - MetaPhotons
+  - Microsoft
+  - NEC
+  - NTT
+  - Nvidia
+  - Oxford Ionics
+  - Pasqal
+  - Q-CTRL
+  - Qosmos
+  - QuEra
+  - Quantinuum
+  - Quantum Elements
+  - QuantumCTek
+  - Raytheon BBN
+  - Rigetti
+  - Riverlane
+  - Shanghai E-Matterwave Science & Technology
+  - Silicon Quantum Computing
+  - Stinger Ghaffarian Technologies
+  - Z-Axis Quantum
+
 # Standard colors for QEC codes
 code_colors:
   Surface Code: "#3498DB" # Bright Sky Blue
