@@ -58,10 +58,10 @@ affiliation by editing the row and setting `Source` to `manual`.
 
 Fill or check a row from the affiliations printed on the linked version of the paper:
 
-- `Research Group`: the first author's institution, in its short form (Delft, Innsbruck,
-  IBM Research, Institut d'Optique, ...). "Present address" lines don't count; a paper
-  signed "X and Collaborators" counts as X. A PI suffix, e.g. `Delft (DiCarlo)`, or a
-  `/ Partner` whose affiliation is printed, e.g. `Microsoft / Atom Computing`, is optional.
+- `Research Group`: the first institution of the first author, in its short form (Delft,
+  Innsbruck, IBM Research, Institut d'Optique, ...): one per paper, no PI or partner suffix.
+  "Present address" lines don't count; a paper signed "X and Collaborators" counts as X.
+  Every other institution on the paper goes in `Institutions`.
 - `Org Type`: `industry` if the first author has a company affiliation, `mixed` if any
   author does, `academic` otherwise (national labs count as academic).
 - `Country`: the most frequent country among the authors' affiliations.

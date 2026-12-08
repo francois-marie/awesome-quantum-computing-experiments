@@ -42,6 +42,12 @@ def test_resolved_rows_are_complete():
             assert r["Org Type"] in {"industry", "academic", "mixed"}, r["Link"]
 
 
+def test_one_institution_per_label():
+    # "Amazon (AWS)" is a name, not a PI or partner suffix
+    labels = {r["Research Group"] for r in GROUPS} - {"Amazon (AWS)"}
+    assert sorted(x for x in labels if " / " in x or x.endswith(")")) == []
+
+
 def test_qec_labels_match_research_groups():
     for r in read("qec_exp"):
         row = BY_LINK.get(r["Link"].strip())
