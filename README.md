@@ -103,7 +103,7 @@ Static exports of the interactive website plots. Regenerate them with `make plot
 - [Quantum error correction below the surface code threshold](https://arxiv.org/abs/2408.13687) (2024) - [3,1,3]-[29,1,29], d=1 on Superconducting circuit, Repetition codes below threshold
 - [Repeated ancilla reuse for logical computation on a neutral atom quantum computer](https://arxiv.org/abs/2506.09936) (2025) - [3,1,3]-[9,1,9], d=1 on Neutral atoms, Ring repetition code; lost atoms replaced and reservoir reloaded mid-circuit
 - [A digitally controlled silicon quantum processing unit](https://arxiv.org/abs/2604.16216) (2026) - [5,1,5], d=1 on Semiconductor spins, Silicon exchange-only qubits; 5 data + 2 reused ancillas
-- [Quantum error correction with the toric code](https://arxiv.org/abs/2606.04079) (2026) - [3,1,3], [7,1,7], d=1 on Neutral atoms, Phase-sensitive repetition-code memory with reservoir reloading every 20 cycles
+- [Quantum error correction with the toric code](https://arxiv.org/abs/2606.04079) (2026) - [3,1,3], [7,1,7], d=1 on Neutral atoms, Phase-sensitive repetition-code memory (d = 3, 7) keeping logical information beyond the physical atom lifetime; mid-circuit measurement and atom replacement every cycle, reservoir reloading every 20 cycles, 0.5 s idle per cycle; Half life column holds the logical 1/e lifetimes, 44(1) s (d = 3) and 225(33) s (d = 7)
 
 ### [[5,1,3]] Perfect Code
 
@@ -156,7 +156,7 @@ Static exports of the interactive website plots. Regenerate them with `make plot
 - [Entangled logical qubits on a superconducting quantum processor](https://arxiv.org/abs/2610.32347) (2026) - [[9,1,3]], [[25,1,5]] on Superconducting circuit, IBM ibm_phoenix; ~0.86% per round at d=5; lattice-surgery Bell states and teleportation
 - [Error correction on an array of superconducting qubits with defective components](https://arxiv.org/abs/2607.12118) (2026) - [[9,1,3]], [[25,1,5]] on Superconducting circuit, IBM ibm_miami; defect exclusion; 1.62% per round at d=5 (0.98% with leakage post-selection)
 - [Magic state cultivation with lattice-surgery escape on superconducting hardware](https://arxiv.org/abs/2611.22035) (2026) - [[25,1,5]] (after color-code cultivation) on Superconducting circuit, IBM Nighthawk; ~0.14% error per round after escape at ~11% retainment; 10 rounds after escape
-- [Quantum error correction with the toric code](https://arxiv.org/abs/2606.04079) (2026) - [[16,1,3]], [[32,1,4]] twisted toric subsystem codes, (dX,dZ)=(4,3),(6,4) on Neutral atoms, Toric code, not planar surface code; 90 cycles (det-8) / 70 (det-16) with reloading every 10 cycles; data/ancilla roles swapped each cycle
+- [Quantum error correction with the toric code](https://arxiv.org/abs/2606.04079) (2026) - [[16,1,3]], [[32,1,4]] twisted toric subsystem codes, (dX,dZ)=(4,3),(6,4) on Neutral atoms, Toric code, not planar surface code; 90 cycles (det-8) / 70 (det-16) with reloading every 10 cycles; data/ancilla roles swapped each cycle; 171Yb zone-based processor, mid-circuit measurement with qubit reset and reuse; lower logical error rate for the larger code (Lambda_avg = 1.30 without reloads), which the authors call consistent with sub-threshold behaviour while cautioning against extrapolation
 
 ### Four-qubit Code
 
