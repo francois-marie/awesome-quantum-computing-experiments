@@ -56,6 +56,18 @@ from OpenAlex: `Research Group`, `Institutions`, `Org Type` (industry / academic
 `Country`, `Source`. Rows with `Source = manual` are never overwritten, so fix a wrong
 affiliation by editing the row and setting `Source` to `manual`.
 
+Fill or check a row from the affiliations printed on the linked version of the paper:
+
+- `Research Group`: the first author's institution, in its short form (Delft, Innsbruck,
+  IBM Research, Institut d'Optique, ...). "Present address" lines don't count; a paper
+  signed "X and Collaborators" counts as X. A PI suffix, e.g. `Delft (DiCarlo)`, or a
+  `/ Partner` whose affiliation is printed, e.g. `Microsoft / Atom Computing`, is optional.
+- `Org Type`: `industry` if the first author has a company affiliation, `mixed` if any
+  author does, `academic` otherwise (national labs count as academic).
+- `Country`: the most frequent country among the authors' affiliations.
+- `qec_exp.csv`'s `Research Group` column must equal this file's label for the same link,
+  and each paper has a single link across all CSVs (`tests/test_research_groups.py`).
+
 ## Website
 
 The site in `site/` is an [Astro](https://astro.build) app (React islands, Tailwind, shadcn/ui,
