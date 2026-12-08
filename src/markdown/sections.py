@@ -1,8 +1,16 @@
+from typing import Dict, Optional
+
 from .base import ExperimentSection
 import pandas as pd
 
+ZOO_URL = "https://errorcorrectionzoo.org/c/{}"
+
 class QECSection(ExperimentSection):
     """Generator for Quantum Error Correction section."""
+
+    def __init__(self, data: pd.DataFrame, zoo_ids: Optional[Dict[str, str]] = None):
+        super().__init__(data)
+        self.zoo_ids = zoo_ids or {}
     
     def _format_code_parameters(self, row) -> str:
         """Format code parameters with special handling for repetition codes."""
@@ -29,6 +37,9 @@ class QECSection(ExperimentSection):
             by=["Year", "Article Title"]
         ).groupby("Code Name", sort=False):
             content += f"### {code_name}\n\n"
+            zoo_id = self.zoo_ids.get(code_name)
+            if zoo_id:
+                content += f"[Error Correction Zoo entry]({ZOO_URL.format(zoo_id)})\n\n"
             for _, row in group.iterrows():
                 suffix = f", {row['Notes']}" if not pd.isna(row.get('Notes')) else ""
                 formatted_params = self._format_code_parameters(row)

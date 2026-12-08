@@ -12,7 +12,7 @@ To add new experiments to the database:
 2. Add a new row with the following information:
    - Article Title
    - Link (preferably arXiv or DOI)
-   - Year
+   - Year (of the first arXiv version; the official publication year only if there is none)
    - Platform
    - Relevant measurements
    - Any additional notes
@@ -24,6 +24,10 @@ To add new experiments to the database:
 - Use standardized format for code parameters (e.g., `[[n,k,d]]`)
 - Provide source links that are stable and accessible
 - Include relevant notes for special cases or important details
+
+After merging, CI regenerates `README.md`, the PNG/PDF plots and the figure JSON used by the
+website. Run `make groups` if you want the new paper's research group resolved locally;
+otherwise the website lists it as "Unknown" until the next run.
 
 ### 2. Code Contributions
 
