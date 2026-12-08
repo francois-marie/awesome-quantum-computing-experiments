@@ -66,6 +66,19 @@ SHORT_NAMES = {
     "University of Waterloo": "Waterloo",
     "Yale University": "Yale",
     "National Institute of Standards and Technology": "NIST",
+    "QuTech": "Delft",
+    "Universität Innsbruck": "Innsbruck",
+    "IBM Research - Thomas J. Watson Research Center": "IBM Research",
+    "IBM Research - Almaden": "IBM Research",
+    "University of Oxford": "Oxford",
+    "University of Copenhagen": "Copenhagen",
+    "University of Wisconsin–Madison": "Wisconsin",
+    "Tsinghua University": "Tsinghua",
+    "Princeton University": "Princeton",
+    "Aalto University": "Aalto",
+    "University of Bristol": "Bristol",
+    "Technische Universität Darmstadt": "TU Darmstadt",
+    "Commissariat à l'Énergie Atomique et aux Énergies Alternatives": "CEA",
 }
 
 
@@ -206,7 +219,8 @@ def summarise(work: dict) -> dict[str, str]:
 
     counts = Counter(n for n, _, _ in institutions if n)
     group = first_names[0] if first_names else (counts.most_common(1)[0][0] if counts else "")
-    group = SHORT_NAMES.get(group, group)
+    # OpenAlex suffixes company names with their country, e.g. "NEC (Japan)"
+    group = SHORT_NAMES.get(group, re.sub(r" \([^()]*\)$", "", group))
     country = Counter(c for _, _, c in institutions if c).most_common(1)
     return {
         "Research Group": group,
