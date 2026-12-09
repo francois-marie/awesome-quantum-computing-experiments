@@ -1,10 +1,10 @@
 # Awesome Quantum Computing Experiments
 
-> A curated, machine-readable database of quantum computing experiments, with an emphasis on quantum error correction. 193 entries from 165 papers, every one of them a row in a CSV file.
+> A curated, machine-readable database of quantum computing experiments, with an emphasis on quantum error correction. 204 entries from 175 papers, every one of them a row in a CSV file.
 
 [![CI](https://github.com/francois-marie/awesome-quantum-computing-experiments/actions/workflows/ci.yml/badge.svg)](https://github.com/francois-marie/awesome-quantum-computing-experiments/actions/workflows/ci.yml)
 [![arXiv](https://img.shields.io/badge/arXiv-2507.03678-b31b1b.svg)](https://arxiv.org/abs/2507.03678)
-[![Entries](https://img.shields.io/badge/entries-193-blue.svg)](#the-data)
+[![Entries](https://img.shields.io/badge/entries-204-blue.svg)](#the-data)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 Interactive plots, filterable tables, [platform rankings](https://francoismarieleregent.xyz/awesome-quantum-computing-experiments/rankings) (spider charts, replayable by year) and [research groups](https://francoismarieleregent.xyz/awesome-quantum-computing-experiments/groups) live on the **[website](https://francoismarieleregent.xyz/awesome-quantum-computing-experiments)**. This README is generated from the same data by `make readme`.
@@ -17,9 +17,9 @@ Interactive plots, filterable tables, [platform rankings](https://francoismariel
 |---|---|---:|---|
 | [`qec_exp.csv`](data/qec_exp.csv) | Quantum error correction experiments | 76 | Code Name, Code Parameters [[n,k,d]], Platform, Year, Research Group |
 | [`msd_exp.csv`](data/msd_exp.csv) | Magic state preparation, distillation and code switching | 15 | Magic State, Fidelity, Acceptance Rate, QEC Code, Experiment Type |
-| [`entangled_state_error_exp.csv`](data/entangled_state_error_exp.csv) | Entangled state and two-qubit gate errors | 34 | Entangled State Error, Platform, Year |
-| [`qubit_count.csv`](data/qubit_count.csv) | Physical qubit count records | 27 | Number of qubits, Platform, Year |
-| [`physical_qubits.csv`](data/physical_qubits.csv) | Coherence times of physical qubits | 41 | Physical system, T1, T2, Platform, Year |
+| [`entangled_state_error_exp.csv`](data/entangled_state_error_exp.csv) | Entangled state and two-qubit gate errors | 40 | Entangled State Error, Platform, Year |
+| [`qubit_count.csv`](data/qubit_count.csv) | Physical qubit count records | 28 | Number of qubits, Platform, Year |
+| [`physical_qubits.csv`](data/physical_qubits.csv) | Coherence times of physical qubits | 45 | Physical system, T1, T2, Platform, Year |
 
 Every file also carries `Article Title`, `First Author`, `Link`, `Year`, `Platform` and free-text `Notes`. A sixth file, [`research_groups.csv`](data/research_groups.csv), maps each paper to its research group and organisation type (industry / academic / mixed); it is generated from [OpenAlex](https://openalex.org) by `make groups` and hand-corrected rows are kept. The full column reference is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) and the submission rules in [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
@@ -65,6 +65,7 @@ Static exports of the interactive website plots. Regenerate them with `make plot
 	- [Superconducting circuits](#superconducting-circuits)
 	- [Neutral atoms](#neutral-atoms)
 	- [Semiconductor spins](#semiconductor-spins)
+	- [Photons](#photons)
 - [Qubit Count](#qubit-count)
 	- [Ion traps](#ion-traps-1)
 	- [Superconducting circuit](#superconducting-circuit)
@@ -73,11 +74,12 @@ Static exports of the interactive website plots. Regenerate them with `make plot
 	- [NV centers](#nv-centers)
 - [Physical Qubits](#physical-qubits)
 	- [Superconducting circuit](#superconducting-circuit-1)
-	- [Ion traps](#ion-traps-2)
 	- [Neutral atoms](#neutral-atoms-2)
+	- [Ion traps](#ion-traps-2)
 	- [Semiconductor](#semiconductor)
 	- [NV centers](#nv-centers-1)
 	- [Graphene](#graphene)
+	- [Semiconductor spins](#semiconductor-spins-2)
 
 ## Quantum Error Correction
 
@@ -277,20 +279,29 @@ Magic states are crucial non-Clifford quantum states that enable universal fault
 - [Rydberg-blockade controlled-not gate and entanglement in a two-dimensional array of neutral-atom qubits](https://journals.aps.org/pra/abstract/10.1103/PhysRevA.92.022336) (2015) - 0.21 on Neutral atoms, post-selected entanglement error on X operation conditioned on the control qubit being in state |0〉
 - [Parallel implementation of high-fidelity multi-qubit gates with neutral atoms](https://arxiv.org/abs/1908.06101) (2019) - 0.03 on Neutral atoms, CZ gate error
 - [High-Fidelity Entanglement and Detection of Alkaline-Earth Rydberg Atoms](https://arxiv.org/abs/2001.04455) (2020) - 0.01 on Neutral atoms, Bell state error, SPAM-corrected
+- [Multi-qubit entanglement and algorithms on a neutral-atom quantum computer](https://doi.org/10.1038/s41586-022-04603-6) (2021) - 0.073 on Neutral atoms, Cs, Bell state error, raw, optimized pair: fidelity 92.7(1.3)% (~95.5% SPAM-corrected); average over connected pairs 90%
 - [Erasure conversion in a high-fidelity Rydberg quantum simulator](https://arxiv.org/abs/2305.03406) (2023) - 0.002 on Neutral atoms, Rydberg entangling operation error
 - [High-fidelity parallel entangling gates on a neutral-atom quantum computer](https://doi.org/10.1038/s41586-023-06481-y) (2023) - 0.005 on Neutral atoms, Rb, CZ gate
 - [A universal neutral-atom quantum computer with individual optical addressing and non-destructive readout](https://doi.org/10.48550/arXiv.2408.08288) (2024) - 0.0066 on Neutral atoms, Cs, CZ gate
 - [Benchmarking and Fidelity Response Theory of High-Fidelity Rydberg Entangling Gates](https://doi.org/10.1103/PRXQuantum.6.010331) (2024) - 0.0029 on Neutral atoms, Sr, CZ gate
 - [High-fidelity universal gates in the 171Yb ground state nuclear spin qubit](https://doi.org/10.48550/arXiv.2411.11708) (2024) - 0.006 on Neutral atoms, Yb, CZ gate
 - [Spectroscopy and Modeling of 171Yb Rydberg States for High-Fidelity Two-Qubit Gates](https://doi.org/10.1103/PhysRevX.15.011009) (2024) - 0.006 on Neutral atoms, Yb, CZ gate
+- [High-fidelity entanglement and coherent multi-qubit mapping in an atom array](https://arxiv.org/abs/2506.13632) (2025) - 0.0063 on Neutral atoms, Yb, metastable nuclear-spin CZ gate (global RB), raw 99.37(7)%; 99.51(6)% with erasure decay detection, 99.78(4)% with loss detection
+- [High-Fidelity Universal Quantum Gates in a Cryogenic Atom Array](https://arxiv.org/abs/2610.40329) (2026) - 0.0024 on Neutral atoms, Cs, cryogenic array, CZ gate raw fidelity 99.76(8)%; single-qubit gate 99.970(2)%
 - [High-fidelity entangling gates and nonlocal circuits with neutral atoms](https://arxiv.org/abs/2604.25987) (2026) - 0.00146 on Neutral atoms, Rb, CZ gate, 99.854(4)% raw / 99.941(3)% loss-postselected, stable >10h
+- [High-fidelity neutral atom gates leveraging low-rank Hessian optimization](https://arxiv.org/abs/2606.05060) (2026) - 0.0041 on Neutral atoms, Yb, metastable nuclear-spin CZ gate (optimal control), raw fidelity 0.9959(2); 0.99902(7) after postselection on no detected loss
 
 ### Semiconductor spins
 
 - [Fidelity benchmarks for two-qubit gates in silicon](https://doi.org/10.1038/s41586-019-1197-0) (2018) - 0.02 on Semiconductor spins, average controlled-rotation gate error
 - [Fast universal quantum control above the fault-tolerance threshold in silicon](https://arxiv.org/abs/2108.02626) (2021) - 0.005 on Semiconductor spins, CNOT gate
 - [Quantum logic with spin qubits crossing the surface code threshold](https://www.nature.com/articles/s41586-021-04273-w) (2021) - 0.0035 on Semiconductor spins, CZ gate
+- [Grover's algorithm in a four-qubit silicon processor above the fault-tolerant threshold](https://arxiv.org/abs/2404.08741) (2024) - 0.0035 on Semiconductor spins, Phosphorus nuclear spins, CZ gate (best pair, interleaved RB) 99.65 ± 0.35%; 99.49 ± 0.39% and 99.32 ± 0.22% for the other pairs; 3-qubit GHZ fidelity 96.2 ± 0.5%
 - [An 11-qubit atom processor in silicon](https://doi.org/10.48550/arXiv.2506.03567) (2025) - 0.001 on Semiconductor spins, Phosphorus atoms, nuclear CZ gate fidelity of 99.90(4)%
+
+### Photons
+
+- [Deterministic and reconfigurable graph state generation with a single solid-state quantum emitter](https://arxiv.org/abs/2410.23518) (2024) - 0.2 on Photons, Single quantum-dot emitter, Bell state error between two successive photons (state tomography): best fidelity 0.80 ± 0.04
 
 ## Qubit Count
 
@@ -322,6 +333,7 @@ Magic states are crucial non-Clifford quantum states that enable universal fault
 - [A tweezer array with 6100 highly coherent atomic qubits](https://arxiv.org/abs/2403.12021) (2024) - 6100 qubits on Neutral atoms, Not rearranged
 - [AI-Enabled Rapid Assembly of Thousands of Defect-Free Neutral Atom Arrays with Constant-time-overhead](https://doi.org/10.48550/arXiv.2412.14647) (2024) - 2024 qubits on Neutral atoms, Defect-free 2D and 3D atom arrays
 - [Rearrangement of individual atoms in a 2000-site optical-tweezer array at cryogenic temperatures](https://doi.org/10.1103/PhysRevApplied.22.024073) (2024) - 2088 qubits on Neutral atoms, Cryogenic environment at 6K
+- [Continuous operation of a coherent 3,000-qubit system](https://arxiv.org/abs/2506.20660) (2025) - 3000 qubits on Neutral atoms, Rb; continuous operation: array of over 3,000 atoms maintained for more than 2 hours, reloading 300,000 atoms per second (over 30,000 initialized qubits per second)
 - [High-efficiency loading of 2,400 Ytterbium atoms in optical tweezer arrays](https://doi.org/10.48550/arXiv.2512.19795) (2025) - 2400 qubits on Neutral atoms, 2400 Yb-174 atoms in optical tweezer arrays, loading efficiency of 83.5(1)%, imaging fidelity 99.3(1)%
 - [Trapping 11,000 Atoms in a Tweezer Array Generated by a Single Metasurface](https://arxiv.org/abs/2606.02715) (2026) - 11000 qubits on Neutral atoms, Not rearranged; ~11,022 Rb atoms loaded per shot across 18,225 sites (135x135), 60.5% filling, generated by a single ~2 cm metasurface outside the vacuum cell
 
@@ -367,6 +379,17 @@ Magic states are crucial non-Clifford quantum states that enable universal fault
 - [Quantum control of a cat-qubit with bit-flip times exceeding ten seconds](https://doi.org/10.1038/s41586-024-07294-3) (2023) - Cat encoding, T1: 15.0s, T2: 5e-07s on Superconducting circuit
 - [High-coherence fluxonium qubits manufactured with a wafer-scale-uniformity process](https://doi.org/10.1103/PhysRevApplied.23.044064) (2024) - Fluxonium, T1: 0.001168s, T2: 0.000943s on Superconducting circuit, T1 & T2 for their best device, with a qubit frequency f01 = 197 MHz
 - [Methods to achieve near-millisecond energy relaxation and dephasing times for a superconducting transmon qubit](https://doi.org/10.48550/arXiv.2407.18778) (2024) - Transmon, T1: 0.000425s, T2: 0.000541s on Superconducting circuit, Qubit frequency 2.9 GHz; T1 median 425 us, max 666 +/- 33 us; T2echo median 541 us, max 1057 +/- 138 us
+- [Passive quantum error correction of photon loss at breakeven](https://arxiv.org/abs/2510.19794) (2025) - Binomial encoding, T2: 0.000196s on Superconducting circuit, Passive QEC of photon loss; T2 = logical qubit coherence time (process-fidelity lifetime) 196 ± 1 µs over the last four days vs 186 ± 1 µs for the Fock {0,1} encoding (about 5% beyond breakeven), 191 ± 1 µs averaged over the whole data set; not reported: T1
+
+### Neutral atoms
+
+- [Analysis of dephasing mechanisms in a standing wave dipole trap](https://arxiv.org/abs/quant-ph/0410037) (2004) - Hyperfine, T1: 220.0s, T2: 0.1462s on Neutral atoms, Clock states |F=4,mF=0>, |F=3,mF=0> in a standing-wave dipole trap at U0 = 0.04 mK (Table II): T2 = irreversible dephasing time T2' = 146.2 ± 6.6 ms (spin echo), T2* = 18.9 ± 1.7 ms; T1 = 220 s calculated from the Raman scattering rate, not measured
+- [Fast Quantum State Control of a Single Trapped Neutral Atom](https://doi.org/10.1103/PhysRevA.75.040301) (2006) - Hyperfine, T1: 3.0s, T2: 0.034s on Neutral atoms, Spin-echo, dephasing time of 370µs. T1=trap lifetime in the absence of any near-resonant light
+- [2000-times repeated imaging of strontium atoms in clock-magic tweezer arrays](https://doi.org/10.1103/PhysRevLett.122.173201) (2018) - Hyperfine, T1: 420.0s on Neutral atoms
+- [A quantum processor based on coherent transport of entangled atom arrays](https://arxiv.org/abs/2112.03923) (2021) - Hyperfine, T1: 4.0s, T2: 1.5s on Neutral atoms
+- [Multi-qubit entanglement and algorithms on a neutral-atom quantum computer](https://doi.org/10.1038/s41586-022-04603-6) (2021) - Hyperfine, T1: 4.0s, T2: 1.0s on Neutral atoms, T2 using a XY8 pulse
+- [A tweezer array with 6100 highly coherent atomic qubits](https://arxiv.org/abs/2403.12021) (2024) - Hyperfine, T1: 119.0s, T2: 12.6s on Neutral atoms
+- [Spin-Cat Qubit with Biased Noise in an Optical Tweezer Array](https://arxiv.org/abs/2602.22883) (2026) - Spin-cat, T1: 26.0s, T2: 0.094s on Neutral atoms, 173Yb nuclear spin I = 5/2, spin-cat qubit on mF = ±5/2: T2 = Ramsey T2* = 94(10) ms; T1 = 26 (+36/-10) s for mF = -5/2 at near-zero field; single-Clifford gate fidelity 0.961(5), noise bias 18 (+132/-11)
 
 ### Ion traps
 
@@ -374,14 +397,6 @@ Magic states are crucial non-Clifford quantum states that enable universal fault
 - [High-Fidelity Preparation, Gates, Memory, and Readout of a Trapped-Ion Quantum Bit](https://doi.org/10.1103/PhysRevLett.113.220501) (2014) - Hyperfine atomic-clock states, T2: 50.0s on Ion traps
 - [Single-qubit quantum memory exceeding ten-minute coherence time](https://doi.org/10.1038/s41566-017-0007-1) (2017) - S1/2 mF=0 hyperfine levels, T2: 667.0s on Ion traps
 - [Single ion qubit with estimated coherence time exceeding one hour](https://doi.org/10.1038/s41467-020-20330-w) (2020) - S1/2 mF=0 hyperfine levels, T2: 5500.0s on Ion traps
-
-### Neutral atoms
-
-- [Fast Quantum State Control of a Single Trapped Neutral Atom](https://doi.org/10.1103/PhysRevA.75.040301) (2006) - Hyperfine, T1: 3.0s, T2: 0.034s on Neutral atoms, Spin-echo, dephasing time of 370µs. T1=trap lifetime in the absence of any near-resonant light
-- [2000-times repeated imaging of strontium atoms in clock-magic tweezer arrays](https://doi.org/10.1103/PhysRevLett.122.173201) (2018) - Hyperfine, T1: 420.0s on Neutral atoms
-- [A quantum processor based on coherent transport of entangled atom arrays](https://arxiv.org/abs/2112.03923) (2021) - Hyperfine, T1: 4.0s, T2: 1.5s on Neutral atoms
-- [Multi-qubit entanglement and algorithms on a neutral-atom quantum computer](https://doi.org/10.1038/s41586-022-04603-6) (2021) - Hyperfine, T1: 4.0s, T2: 1.0s on Neutral atoms, T2 using a XY8 pulse
-- [A tweezer array with 6100 highly coherent atomic qubits](https://arxiv.org/abs/2403.12021) (2024) - Hyperfine, T1: 119.0s, T2: 12.6s on Neutral atoms
 
 ### Semiconductor
 
@@ -396,6 +411,10 @@ Magic states are crucial non-Clifford quantum states that enable universal fault
 ### Graphene
 
 - [Quantum coherent control of a hybrid superconducting circuit made with graphene-based van der Waals heterostructures](https://arxiv.org/abs/1809.05215) (2018) - Gatemon, T1: 5e-08s on Graphene
+
+### Semiconductor spins
+
+- [Simultaneous High-Fidelity Single-Qubit Gates in a Spin Qubit Array](https://arxiv.org/abs/2507.11918) (2025) - Electron spin, T2: 6e-05s on Semiconductor spins, Five-qubit array, averages over the qubits: T2 = Hahn echo decay time ~60 µs, T2* ~10.3 µs; pi/2 gate fidelities above 99.99%; not reported: T1
 
 
 ## Quick Start
