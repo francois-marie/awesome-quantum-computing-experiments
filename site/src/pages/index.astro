@@ -98,7 +98,7 @@ const records = METRICS.filter((m) => m.aggregate === 'best')
                     <a href={`#${f.anchor}`} class="underline-offset-4 hover:underline">#</a>
                   </div>
                 </header>
-                <FigureChart client:visible figure={figure} height={f.name === 'qec_platform_sunburst' ? 680 : f.name === 'top_research_groups' ? 520 : 440} />
+                <FigureChart client:visible figure={figure} height={f.name === 'qec_platform_sunburst' ? 680 : f.name.startsWith('top_') ? 520 : 440} />
               </article>
             );
           })}

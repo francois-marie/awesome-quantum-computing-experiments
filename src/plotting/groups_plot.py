@@ -1,11 +1,13 @@
 """Research-group plots built from ``data/research_groups.csv``.
 
-Two figures:
+Three figures:
 
 * ``papers_by_org_type``: unique papers per year, stacked by organisation type
   (industry / academic / mixed / unknown).
 * ``top_research_groups``: the groups with the most papers in the database,
   coloured by organisation type, with the per-dataset breakdown in the hover.
+* ``top_institutions``: the institutions on the most papers, counting every
+  author's institution (not only the lead group), companies vs academia.
 """
 
 from __future__ import annotations
@@ -53,8 +55,9 @@ class GroupsPlotBase(BasePlot):
                 "Dataset": key,
             }))
         rows = pd.concat(frames, ignore_index=True)
-        merged = rows.merge(groups[["Link", "Research Group", "Org Type", "Country"]], on="Link", how="left")
+        merged = rows.merge(groups[["Link", "Research Group", "Institutions", "Org Type", "Country"]], on="Link", how="left")
         merged["Research Group"] = merged["Research Group"].fillna("Unknown")
+        merged["Institutions"] = merged["Institutions"].fillna("")
         merged["Org Type"] = merged["Org Type"].fillna("unknown")
         return merged
 
@@ -149,9 +152,56 @@ class TopResearchGroupsPlot(GroupsPlotBase):
             self.export_to_multiple(export_name="top_research_groups")
 
 
+class TopInstitutionsPlot(GroupsPlotBase):
+    """Horizontal bars: institutions on the most papers (any author), companies vs academia."""
+
+    TOP_N = 15
+
+    def create_plot(self):
+        companies = set(self.config.get("companies", []))
+        papers = self.papers.drop_duplicates("Link")
+        pairs = pd.DataFrame(
+            [(i.strip(), lead) for insts, lead in zip(papers["Institutions"], papers["Research Group"])
+             for i in insts.split(";") if i.strip()],
+            columns=["Institution", "Lead"],
+        )
+        pairs["led"] = pairs["Institution"] == pairs["Lead"]
+        per = pairs.groupby("Institution").agg(papers=("led", "size"), led=("led", "sum")).reset_index()
+        top = per.sort_values(["papers", "led", "Institution"], ascending=[False, False, True]).head(self.TOP_N)
+        top = top.iloc[::-1]  # largest at the top of a horizontal bar chart
+        top["kind"] = top["Institution"].map(lambda n: "industry" if n in companies else "academic")
+
+        traces = []
+        for kind, name in [("industry", "Company"), ("academic", "Academic")]:
+            subset = top[top["kind"] == kind]
+            if subset.empty:
+                continue
+            traces.append({
+                "type": "bar",
+                "orientation": "h",
+                "name": name,
+                "x": subset["papers"].astype(int).tolist(),
+                "y": subset["Institution"].tolist(),
+                "marker": {"color": self.ORG_COLORS.get(kind)},
+                "customdata": [f"<b>{n}</b><br>{p} papers, {l} as lead group<br>{name}"
+                               for n, p, l in zip(subset["Institution"], subset["papers"], subset["led"])],
+                "hovertemplate": "%{customdata}<extra></extra>",
+            })
+
+        layout = self._base_layout(f"Top {self.TOP_N} Institutions by Papers (any author)", "Number of Papers", "")
+        layout["yaxis"]["categoryorder"] = "array"
+        layout["yaxis"]["categoryarray"] = top["Institution"].tolist()
+        layout["yaxis"]["type"] = "category"
+        layout["margin"] = {**layout["margin"], "l": 220}
+        self.fig = go.Figure(data=traces, layout=layout)
+        if not self.skip_export:
+            self.export_to_multiple(export_name="top_institutions")
+
+
 def main():
     PapersByOrgTypePlot().create_plot()
     TopResearchGroupsPlot().create_plot()
+    TopInstitutionsPlot().create_plot()
 
 
 if __name__ == "__main__":
