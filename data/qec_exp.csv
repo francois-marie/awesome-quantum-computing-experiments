@@ -1,6 +1,6 @@
 "Code Name","Article Title","First Author","Link","Year","Code Parameters","Platform","Notes","Round count","Postselection rate","Number of ancillae","Half life of the logical qubit","Circuit runtime (s)","Total number of qubits involved","Total physical gates","Total two-qubit gates","Research Group"
 "Repetition Code","Experimental Quantum Error Correction","Cory","https://arxiv.org/abs/quant-ph/9802018","1998","[3,1,3]","NMR","","1","","0","","","3","","","MIT"
-"Repetition Code","Experimental Repetitive Quantum Error Correction","Schindler","https://jubarreiro.physics.ucsd.edu/files/Schindler-Science-332-1059-1061.pdf","2011","[3,1,3]","Ion traps","","3","","0","","","3","","","Innsbruck"
+"Repetition Code","Experimental Repetitive Quantum Error Correction","Schindler","https://doi.org/10.1126/science.1203329","2011","[3,1,3]","Ion traps","","3","","0","","","3","","","Innsbruck"
 "Repetition Code","Demonstration of Sufficient Control for Two Rounds of Quantum Error Correction in a Solid-State Ensemble Quantum Information Processor","Moussa","https://arxiv.org/abs/1108.4842","2011","[3,1,3]","NMR","","2","","0","","","3","","","Waterloo"
 "Repetition Code","Experimental quantum error correction with high fidelity","Zhang","https://arxiv.org/abs/1109.4821","2011","[3,1,3]","NMR","","1","","0","","","3","","","Waterloo"
 "Repetition Code","Realization of Three-Qubit Quantum Error Correction with Superconducting Circuits","Reed","https://arxiv.org/abs/1109.4948","2011","[3,1,3]","Superconducting circuit","","1","","0","","","3","","","Yale"
