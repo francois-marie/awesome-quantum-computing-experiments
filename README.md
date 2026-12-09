@@ -383,7 +383,7 @@ Magic states are crucial non-Clifford quantum states that enable universal fault
 
 ### Neutral atoms
 
-- [Analysis of dephasing mechanisms in a standing wave dipole trap](https://arxiv.org/abs/quant-ph/0410037) (2004) - Hyperfine, T1: 220.0s, T2: 0.1462s on Neutral atoms, Clock states |F=4,mF=0>, |F=3,mF=0> in a standing-wave dipole trap at U0 = 0.04 mK (Table II): T2 = irreversible dephasing time T2' = 146.2 ± 6.6 ms (spin echo), T2* = 18.9 ± 1.7 ms; T1 = 220 s calculated from the Raman scattering rate, not measured
+- [Analysis of dephasing mechanisms in a standing wave dipole trap](https://arxiv.org/abs/quant-ph/0410037) (2004) - Hyperfine, T2: 0.1462s on Neutral atoms, Clock states |F=4,mF=0>, |F=3,mF=0> in a standing-wave dipole trap at U0 = 0.04 mK (Table II): T2 = irreversible dephasing time T2' = 146.2 ± 6.6 ms (spin echo), T2* = 18.9 ± 1.7 ms; not reported: measured T1; 220 s is a theoretical estimate from the Raman scattering rate (Eq. 63)
 - [Fast Quantum State Control of a Single Trapped Neutral Atom](https://doi.org/10.1103/PhysRevA.75.040301) (2006) - Hyperfine, T1: 3.0s, T2: 0.034s on Neutral atoms, Spin-echo, dephasing time of 370µs. T1=trap lifetime in the absence of any near-resonant light
 - [2000-times repeated imaging of strontium atoms in clock-magic tweezer arrays](https://doi.org/10.1103/PhysRevLett.122.173201) (2018) - Hyperfine, T1: 420.0s on Neutral atoms
 - [A quantum processor based on coherent transport of entangled atom arrays](https://arxiv.org/abs/2112.03923) (2021) - Hyperfine, T1: 4.0s, T2: 1.5s on Neutral atoms
