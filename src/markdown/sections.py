@@ -43,8 +43,9 @@ class QECSection(ExperimentSection):
             for _, row in group.iterrows():
                 suffix = f", {row['Notes']}" if not pd.isna(row.get('Notes')) else ""
                 formatted_params = self._format_code_parameters(row)
+                device = f" ({row['Device']})" if not pd.isna(row.get('Device')) else ""
                 content += (f"- [{row['Article Title']}]({row['Link']}) ({row['Year']}) - "
-                          f"{formatted_params} on {row['Platform']}{suffix}\n")
+                          f"{formatted_params} on {row['Platform']}{device}{suffix}\n")
             content += "\n"
         return content
 

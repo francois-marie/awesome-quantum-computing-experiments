@@ -15,7 +15,7 @@ Interactive plots, filterable tables, [platform rankings](https://francoismariel
 
 | File | What it tracks | Entries | Key columns |
 |---|---|---:|---|
-| [`qec_exp.csv`](data/qec_exp.csv) | Quantum error correction experiments | 76 | Code Name, Code Parameters [[n,k,d]], Platform, Year, Research Group |
+| [`qec_exp.csv`](data/qec_exp.csv) | Quantum error correction experiments | 76 | Code Name, Code Parameters [[n,k,d]], Platform, Physical system, Device, Year, Research Group |
 | [`msd_exp.csv`](data/msd_exp.csv) | Magic state preparation, distillation and code switching | 15 | Magic State, Fidelity, Acceptance Rate, QEC Code, Experiment Type |
 | [`entangled_state_error_exp.csv`](data/entangled_state_error_exp.csv) | Entangled state and two-qubit gate errors | 34 | Entangled State Error, Platform, Year |
 | [`qubit_count.csv`](data/qubit_count.csv) | Physical qubit count records | 27 | Number of qubits, Platform, Year |
@@ -85,115 +85,115 @@ Static exports of the interactive website plots. Regenerate them with `make plot
 
 [Error Correction Zoo entry](https://errorcorrectionzoo.org/c/quantum_repetition)
 
-- [Experimental Quantum Error Correction](https://arxiv.org/abs/quant-ph/9802018) (1998) - [3,1,3], d=1 on NMR
+- [Experimental Quantum Error Correction](https://arxiv.org/abs/quant-ph/9802018) (1998) - [3,1,3], d=1 on NMR, not reported: device name
 - [Realization of quantum error correction](https://doi.org/10.1038/nature03074) (2004) - [3,1,3], d=1 on Ion traps
-- [Demonstration of Sufficient Control for Two Rounds of Quantum Error Correction in a Solid-State Ensemble Quantum Information Processor](https://arxiv.org/abs/1108.4842) (2011) - [3,1,3], d=1 on NMR
-- [Experimental Repetitive Quantum Error Correction](https://jubarreiro.physics.ucsd.edu/files/Schindler-Science-332-1059-1061.pdf) (2011) - [3,1,3], d=1 on Ion traps
-- [Experimental quantum error correction with high fidelity](https://arxiv.org/abs/1109.4821) (2011) - [3,1,3], d=1 on NMR
-- [Realization of Three-Qubit Quantum Error Correction with Superconducting Circuits](https://arxiv.org/abs/1109.4948) (2011) - [3,1,3], d=1 on Superconducting circuit
-- [Quantum error correction in a solid-state hybrid spin register](https://arxiv.org/abs/1309.6424) (2013) - [[3,1,3]] on NV centers
-- [Detecting bit-flip errors in a logical qubit using stabilizer measurements](https://arxiv.org/abs/1411.5542) (2014) - [3,1,3], d=1 on Superconducting circuit
-- [State preservation by repetitive error detection in a superconducting quantum circuit](https://arxiv.org/abs/1411.7403) (2014) - [3,1,3]-[5,1,5], d=1 on Superconducting circuit
-- [Repeated quantum error correction on a continuously encoded qubit by real-time feedback](https://arxiv.org/abs/1508.01388) (2015) - [3,1,3], d=1 on NV centers
-- [A repetition code of 15 qubits](https://arxiv.org/abs/1709.00990) (2017) - [3,1,3]-[8,1,8], d=1 on Superconducting circuit
-- [Benchmarking near-term devices with quantum error correction](https://arxiv.org/abs/2004.11037) (2020) - [3,1,3]-[22,1,22], d=1 on Superconducting circuit
-- [Exponential suppression of bit or phase flip errors with repetitive error correction](https://arxiv.org/abs/2102.06132) (2021) - [3,1,3]-[11,1,11], d=1 on Superconducting circuit
-- [Suppressing quantum errors by scaling a surface code logical qubit](https://arxiv.org/abs/2207.06431) (2022) - [3,1,3]-[25,1,25], d=1 on Superconducting circuit, Repetition codes below threshold
-- [Hardware-efficient quantum error correction using concatenated bosonic qubits](https://arxiv.org/abs/2409.13025) (2024) - [[3,1,3]], [[5,1,5]] on Superconducting circuit, Repetition cat codes below threshold
-- [Quantum error correction below the surface code threshold](https://arxiv.org/abs/2408.13687) (2024) - [3,1,3]-[29,1,29], d=1 on Superconducting circuit, Repetition codes below threshold
-- [Repeated ancilla reuse for logical computation on a neutral atom quantum computer](https://arxiv.org/abs/2506.09936) (2025) - [3,1,3]-[9,1,9], d=1 on Neutral atoms, Ring repetition code; lost atoms replaced and reservoir reloaded mid-circuit
-- [A digitally controlled silicon quantum processing unit](https://arxiv.org/abs/2604.16216) (2026) - [5,1,5], d=1 on Semiconductor spins, Silicon exchange-only qubits; 5 data + 2 reused ancillas
-- [Quantum error correction with the toric code](https://arxiv.org/abs/2606.04079) (2026) - [3,1,3], [7,1,7], d=1 on Neutral atoms, Phase-sensitive repetition-code memory (d = 3, 7) keeping logical information beyond the physical atom lifetime; mid-circuit measurement and atom replacement every cycle, reservoir reloading every 20 cycles, 0.5 s idle per cycle; Half life column holds the logical 1/e lifetimes, 44(1) s (d = 3) and 225(33) s (d = 7)
+- [Demonstration of Sufficient Control for Two Rounds of Quantum Error Correction in a Solid-State Ensemble Quantum Information Processor](https://arxiv.org/abs/1108.4842) (2011) - [3,1,3], d=1 on NMR, not reported: device name
+- [Experimental Repetitive Quantum Error Correction](https://doi.org/10.1126/science.1203329) (2011) - [3,1,3], d=1 on Ion traps
+- [Experimental quantum error correction with high fidelity](https://arxiv.org/abs/1109.4821) (2011) - [3,1,3], d=1 on NMR, not reported: device name
+- [Realization of Three-Qubit Quantum Error Correction with Superconducting Circuits](https://arxiv.org/abs/1109.4948) (2011) - [3,1,3], d=1 on Superconducting circuit, not reported: device name
+- [Quantum error correction in a solid-state hybrid spin register](https://arxiv.org/abs/1309.6424) (2013) - [[3,1,3]] on NV centers, not reported: device name
+- [Detecting bit-flip errors in a logical qubit using stabilizer measurements](https://arxiv.org/abs/1411.5542) (2014) - [3,1,3], d=1 on Superconducting circuit, not reported: device name
+- [State preservation by repetitive error detection in a superconducting quantum circuit](https://arxiv.org/abs/1411.7403) (2014) - [3,1,3]-[5,1,5], d=1 on Superconducting circuit, not reported: device name
+- [Repeated quantum error correction on a continuously encoded qubit by real-time feedback](https://arxiv.org/abs/1508.01388) (2015) - [3,1,3], d=1 on NV centers, not reported: device name
+- [A repetition code of 15 qubits](https://arxiv.org/abs/1709.00990) (2017) - [3,1,3]-[8,1,8], d=1 on Superconducting circuit (ibmqx3)
+- [Benchmarking near-term devices with quantum error correction](https://arxiv.org/abs/2004.11037) (2020) - [3,1,3]-[22,1,22], d=1 on Superconducting circuit (ibmq_rochester)
+- [Exponential suppression of bit or phase flip errors with repetitive error correction](https://arxiv.org/abs/2102.06132) (2021) - [3,1,3]-[11,1,11], d=1 on Superconducting circuit (Sycamore)
+- [Suppressing quantum errors by scaling a surface code logical qubit](https://arxiv.org/abs/2207.06431) (2022) - [3,1,3]-[25,1,25], d=1 on Superconducting circuit (Sycamore), Repetition codes below threshold
+- [Hardware-efficient quantum error correction using concatenated bosonic qubits](https://arxiv.org/abs/2409.13025) (2024) - [[3,1,3]], [[5,1,5]] on Superconducting circuit, Repetition cat codes below threshold; not reported: device name
+- [Quantum error correction below the surface code threshold](https://arxiv.org/abs/2408.13687) (2024) - [3,1,3]-[29,1,29], d=1 on Superconducting circuit (Willow), Repetition codes below threshold; device named Willow in Lacroix 2024, arXiv:2412.14256
+- [Repeated ancilla reuse for logical computation on a neutral atom quantum computer](https://arxiv.org/abs/2506.09936) (2025) - [3,1,3]-[9,1,9], d=1 on Neutral atoms, Ring repetition code; lost atoms replaced and reservoir reloaded mid-circuit; not reported: device name
+- [A digitally controlled silicon quantum processing unit](https://arxiv.org/abs/2604.16216) (2026) - [5,1,5], d=1 on Semiconductor spins, Silicon exchange-only qubits; 5 data + 2 reused ancillas; not reported: device name
+- [Quantum error correction with the toric code](https://arxiv.org/abs/2606.04079) (2026) - [3,1,3], [7,1,7], d=1 on Neutral atoms, Phase-sensitive repetition-code memory (d = 3, 7) keeping logical information beyond the physical atom lifetime; mid-circuit measurement and atom replacement every cycle, reservoir reloading every 20 cycles, 0.5 s idle per cycle; Half life column holds the logical 1/e lifetimes, 44(1) s (d = 3) and 225(33) s (d = 7); not reported: device name
 
 ### [[5,1,3]] Perfect Code
 
 [Error Correction Zoo entry](https://errorcorrectionzoo.org/c/stab_5_1_3)
 
-- [Benchmarking Quantum Computers: The Five-Qubit Error Correcting Code](https://arxiv.org/abs/quant-ph/0101034) (2001) - [[5,1,3]] on NMR
-- [Experimental implementation of encoded logical qubit operations in a perfect quantum error correcting code](https://arxiv.org/abs/1208.4797) (2012) - [[5,1,3]] on NMR
-- [Experimental exploration of five-qubit quantum error correcting code with superconducting qubits](https://arxiv.org/abs/1907.04507) (2019) - [[5,1,3]] on Superconducting circuit
+- [Benchmarking Quantum Computers: The Five-Qubit Error Correcting Code](https://arxiv.org/abs/quant-ph/0101034) (2001) - [[5,1,3]] on NMR, not reported: device name
+- [Experimental implementation of encoded logical qubit operations in a perfect quantum error correcting code](https://arxiv.org/abs/1208.4797) (2012) - [[5,1,3]] on NMR, not reported: device name
+- [Experimental exploration of five-qubit quantum error correcting code with superconducting qubits](https://arxiv.org/abs/1907.04507) (2019) - [[5,1,3]] on Superconducting circuit, not reported: device name
 
 ### Bell State
 
-- [Demonstration of a quantum error detection code using a square lattice of four superconducting qubits](https://www.nature.com/articles/ncomms7979) (2014) - [[2,0,2]] on Superconducting circuit
-- [Entanglement stabilization using ancilla-based parity detection and real-time feedback in superconducting circuits](https://www.nature.com/articles/s41534-019-0185-4) (2019) - [[2,0,2]] on Superconducting circuit
-- [Protecting quantum entanglement from leakage and qubit errors via repetitive parity measurements](https://arxiv.org/abs/1905.12731) (2019) - [[2,0,2]] on Superconducting circuit
+- [Demonstration of a quantum error detection code using a square lattice of four superconducting qubits](https://www.nature.com/articles/ncomms7979) (2014) - [[2,0,2]] on Superconducting circuit, not reported: device name
+- [Entanglement stabilization using ancilla-based parity detection and real-time feedback in superconducting circuits](https://www.nature.com/articles/s41534-019-0185-4) (2019) - [[2,0,2]] on Superconducting circuit, not reported: device name
+- [Protecting quantum entanglement from leakage and qubit errors via repetitive parity measurements](https://arxiv.org/abs/1905.12731) (2019) - [[2,0,2]] on Superconducting circuit, not reported: device name
 
 ### Color Code
 
 [Error Correction Zoo entry](https://errorcorrectionzoo.org/c/color)
 
-- [Experimental Quantum Computations on a Topologically Encoded Qubit](https://arxiv.org/abs/1403.5426) (2014) - [[7,1,3]] on Ion traps
-- [Fault-tolerant quantum error detection](https://arxiv.org/abs/1611.06946) (2016) - [[4,2,2]] on Ion traps
-- [Experimental demonstration of fault-tolerant state preparation with superconducting qubits](https://arxiv.org/abs/1705.09259) (2017) - [[4,2,2]] on Superconducting circuit
-- [A quantum processor based on coherent transport of entangled atom arrays](https://arxiv.org/abs/2112.03923) (2021) - [[7,1,3]] on Neutral atoms
-- [Logical quantum processor based on reconfigurable atom arrays](https://arxiv.org/abs/2312.03982) (2023) - [[7,1,3]], [[8,3,2]] on Neutral atoms
-- [Experimental Demonstration of Logical Magic State Distillation](https://arxiv.org/abs/2412.15165) (2024) - [[7, 1, 3]], [[17,1,5]] on Neutral atoms
-- [Scaling and logic in the color code on a superconducting quantum processor](https://arxiv.org/abs/2412.14256) (2024) - [[7, 1, 3]], [[19,1,5]] on Superconducting circuit
-- [Magic state cultivation on a superconducting quantum processor](https://doi.org/10.48550/arXiv.2512.13908) (2025) - [[7,1,3]] on Superconducting circuit, Willow processor. Magic state cultivation via fault-tolerant logical H_L measurement + postselection, kickback tomography (KT) characterization, |T> fidelity 0.9999(1); 40x improvement over injection; fault distance 3; error scales as p^3, RL-calibrated control, each QEC cycle = 30 two-qubit gates + 6 measurements
+- [Experimental Quantum Computations on a Topologically Encoded Qubit](https://arxiv.org/abs/1403.5426) (2014) - [[7,1,3]] on Ion traps, not reported: device name
+- [Fault-tolerant quantum error detection](https://arxiv.org/abs/1611.06946) (2016) - [[4,2,2]] on Ion traps, not reported: device name
+- [Experimental demonstration of fault-tolerant state preparation with superconducting qubits](https://arxiv.org/abs/1705.09259) (2017) - [[4,2,2]] on Superconducting circuit, not reported: device name
+- [A quantum processor based on coherent transport of entangled atom arrays](https://arxiv.org/abs/2112.03923) (2021) - [[7,1,3]] on Neutral atoms, not reported: device name
+- [Logical quantum processor based on reconfigurable atom arrays](https://arxiv.org/abs/2312.03982) (2023) - [[7,1,3]], [[8,3,2]] on Neutral atoms, not reported: device name
+- [Experimental Demonstration of Logical Magic State Distillation](https://arxiv.org/abs/2412.15165) (2024) - [[7, 1, 3]], [[17,1,5]] on Neutral atoms (Gemini-class)
+- [Scaling and logic in the color code on a superconducting quantum processor](https://arxiv.org/abs/2412.14256) (2024) - [[7, 1, 3]], [[19,1,5]] on Superconducting circuit (Willow)
+- [Magic state cultivation on a superconducting quantum processor](https://doi.org/10.48550/arXiv.2512.13908) (2025) - [[7,1,3]] on Superconducting circuit (Willow), Willow processor. Magic state cultivation via fault-tolerant logical H_L measurement + postselection, kickback tomography (KT) characterization, |T> fidelity 0.9999(1); 40x improvement over injection; fault distance 3; error scales as p^3, RL-calibrated control, each QEC cycle = 30 two-qubit gates + 6 measurements
 - [Improved quantum processor logical error rates via correction and detection](https://www.nature.com/articles/s41586-026-10628-y) (2026) - [[16,4,4]] on Ion traps, Tesseract subsystem colour code from self-dual [[16,6,4]] tesseract code (2 encoded qubits sacrificed as gauge qubits), distance 4, 4 logical qubits; one code block = 18 physical qubits (16 data + 2 reused ancillae); X and Z stabilisers measured in parallel, 8 CNOTs per weight-4 measurement pair = 64 CNOTs/round; Quantinuum H2; up to 5 rounds of post-selected fault-tolerant EC; graph states up to 12 logical qubits (cube graph = 12 logical CNOTs, 12-qubit cat = 11 logical CNOTs); acceptance >=50% (50-90%); logical error ~0.02% per round (2.1e-4/round fit); two-qubit gate count reported only per round (64 CNOTs/round), no per-experiment total tabulated; tesseract experiments from arXiv:2409.04628
 
 ### Surface Code
 
 [Error Correction Zoo entry](https://errorcorrectionzoo.org/c/surface)
 
-- [Experimental demonstration of a graph state quantum error-correction code](https://arxiv.org/abs/1404.5498) (2014) - [[4,1,2]] on Photons
-- [Repeated Quantum Error Detection in a Surface Code](https://arxiv.org/abs/1912.09410) (2019) - [[4,1,2]] on Superconducting circuit
-- [A quantum processor based on coherent transport of entangled atom arrays](https://arxiv.org/abs/2112.03923) (2021) - [[13,1,3]] surface code, [[16,2,2]] toric code on Neutral atoms
-- [Realization of an Error-Correcting Surface Code with Superconducting Qubits](https://arxiv.org/abs/2112.13505) (2021) - [[9,1,3]] on Superconducting circuit, Zuchongzhi 2.1; 9 data + 8 measure qubits
-- [Realizing repeated quantum error correction in a distance-three surface code](https://arxiv.org/abs/2112.03708) (2021) - [[9,1,3]] on Superconducting circuit
-- [Suppressing quantum errors by scaling a surface code logical qubit](https://arxiv.org/abs/2207.06431) (2022) - [[9,1,3]]-[[25,1,5]] on Superconducting circuit, Repetition codes below threshold
-- [Logical quantum processor based on reconfigurable atom arrays](https://arxiv.org/abs/2312.03982) (2023) - [[9,1,3]], [[25,1,5]], [[49,1,7]] on Neutral atoms
-- [Demonstrating dynamic surface codes](https://arxiv.org/abs/2412.14360) (2024) - [[9,1,3]], [[25,1,5]] on Superconducting circuit
-- [Quantum error correction below the surface code threshold](https://arxiv.org/abs/2408.13687) (2024) - [[9,1,3]], [[25,1,5]], [[49,1,7]] on Superconducting circuit, Surface codes below threshold
-- [Architectural mechanisms of a universal fault-tolerant quantum computer](https://arxiv.org/abs/2506.20661) (2025) - [[9,1,3]], [[25,1,5]] on Neutral atoms, 2.14x lower error per round d=3 to d=5 (four-round circuit); 0.62% per round at d=5; fresh ancilla block each round
+- [Experimental demonstration of a graph state quantum error-correction code](https://arxiv.org/abs/1404.5498) (2014) - [[4,1,2]] on Photons, not reported: device name
+- [Repeated Quantum Error Detection in a Surface Code](https://arxiv.org/abs/1912.09410) (2019) - [[4,1,2]] on Superconducting circuit, not reported: device name
+- [A quantum processor based on coherent transport of entangled atom arrays](https://arxiv.org/abs/2112.03923) (2021) - [[13,1,3]] surface code, [[16,2,2]] toric code on Neutral atoms, not reported: device name
+- [Realization of an Error-Correcting Surface Code with Superconducting Qubits](https://arxiv.org/abs/2112.13505) (2021) - [[9,1,3]] on Superconducting circuit (Zuchongzhi 2.1), Zuchongzhi 2.1; 9 data + 8 measure qubits
+- [Realizing repeated quantum error correction in a distance-three surface code](https://arxiv.org/abs/2112.03708) (2021) - [[9,1,3]] on Superconducting circuit, not reported: device name
+- [Suppressing quantum errors by scaling a surface code logical qubit](https://arxiv.org/abs/2207.06431) (2022) - [[9,1,3]]-[[25,1,5]] on Superconducting circuit (Sycamore), Repetition codes below threshold
+- [Logical quantum processor based on reconfigurable atom arrays](https://arxiv.org/abs/2312.03982) (2023) - [[9,1,3]], [[25,1,5]], [[49,1,7]] on Neutral atoms, not reported: device name
+- [Demonstrating dynamic surface codes](https://arxiv.org/abs/2412.14360) (2024) - [[9,1,3]], [[25,1,5]] on Superconducting circuit (Willow)
+- [Quantum error correction below the surface code threshold](https://arxiv.org/abs/2408.13687) (2024) - [[9,1,3]], [[25,1,5]], [[49,1,7]] on Superconducting circuit (Willow), Surface codes below threshold; device named Willow in Lacroix 2024, arXiv:2412.14256
+- [Architectural mechanisms of a universal fault-tolerant quantum computer](https://arxiv.org/abs/2506.20661) (2025) - [[9,1,3]], [[25,1,5]] on Neutral atoms, 2.14x lower error per round d=3 to d=5 (four-round circuit); 0.62% per round at d=5; fresh ancilla block each round; not reported: device name
 - [Experimental Quantum Error Correction below the Surface Code Threshold via All-Microwave Leakage Suppression](https://doi.org/10.1103/rqkg-dw31) (2025) - [[49,1,7]] on Superconducting circuit, Zuchongzhi 3.2; Lambda = 1.40(6); 97 of 107 qubits; memory round count not found (leakage quoted after 40 cycles)
-- [Magic state cultivation on a superconducting quantum processor](https://doi.org/10.48550/arXiv.2512.13908) (2025) - [[25, 1, 5]] on Superconducting circuit, Willow processor, cultivated |T> state grafted from d=3 color code into d=5 surface-code-compatible encoding, proof-of-principle code switching, 1 extension cycle + N-1 grafted-code cycles, decoded with Tesseract (A* most-likely-error decoder), LER ~7x higher than SI1000 simulation (leakage suspected), memory experiment up to N=9 QEC cycles
-- [Reinforcement Learning Control of Quantum Error Correction](https://arxiv.org/abs/2511.08493) (2025) - [[9,1,3]]-[[49,1,7]] on Superconducting circuit, Willow; 7.72e-4 logical error per cycle at d=7 (memory up to 150 cycles)
-- [Surface code scaling on heavy-hex superconducting quantum processors](https://arxiv.org/abs/2510.18847) (2025) - [[9,1,3]], [[15,1,3]] with (dX,dZ)=(3,5),(5,3) on Superconducting circuit, IBM Heron heavy-hex with bridge ancillas; 37 / 65 embedded qubits
-- [A superconducting surface-code processor with lattice-surgery logical operations](https://arxiv.org/abs/2606.06598) (2026) - 2 x [[9,1,3]] on Superconducting circuit, 125-qubit processor; 3.65% / 2.82% error per cycle (leakage-rejected); round count >= 20
-- [Demonstration of Logical Error Suppression in a Surface Code Memory on a Cloud-Accessible IBM Superconducting Processor](https://arxiv.org/abs/2610.23840) (2026) - [[9,1,3]]-[[18,1,3]] rotated patches up to (dX,dZ)=(6,3)/(3,6) on Superconducting circuit, IBM Nighthawk r2 (cloud); Lambda 1.68 (Z) / 1.85 (X); 0.22-0.24% per round at protected distance 6
-- [Entangled logical qubits on a superconducting quantum processor](https://arxiv.org/abs/2610.32347) (2026) - [[9,1,3]], [[25,1,5]] on Superconducting circuit, IBM ibm_phoenix; ~0.86% per round at d=5; lattice-surgery Bell states and teleportation
-- [Error correction on an array of superconducting qubits with defective components](https://arxiv.org/abs/2607.12118) (2026) - [[9,1,3]], [[25,1,5]] on Superconducting circuit, IBM ibm_miami; defect exclusion; 1.62% per round at d=5 (0.98% with leakage post-selection)
-- [Magic state cultivation with lattice-surgery escape on superconducting hardware](https://arxiv.org/abs/2611.22035) (2026) - [[25,1,5]] (after color-code cultivation) on Superconducting circuit, IBM Nighthawk; ~0.14% error per round after escape at ~11% retainment; 10 rounds after escape
-- [Quantum error correction with the toric code](https://arxiv.org/abs/2606.04079) (2026) - [[16,1,3]], [[32,1,4]] twisted toric subsystem codes, (dX,dZ)=(4,3),(6,4) on Neutral atoms, Toric code, not planar surface code; 90 cycles (det-8) / 70 (det-16) with reloading every 10 cycles; data/ancilla roles swapped each cycle; 171Yb zone-based processor, mid-circuit measurement with qubit reset and reuse; lower logical error rate for the larger code (Lambda_avg = 1.30 without reloads), which the authors call consistent with sub-threshold behaviour while cautioning against extrapolation
+- [Magic state cultivation on a superconducting quantum processor](https://doi.org/10.48550/arXiv.2512.13908) (2025) - [[25, 1, 5]] on Superconducting circuit (Willow), Willow processor, cultivated |T> state grafted from d=3 color code into d=5 surface-code-compatible encoding, proof-of-principle code switching, 1 extension cycle + N-1 grafted-code cycles, decoded with Tesseract (A* most-likely-error decoder), LER ~7x higher than SI1000 simulation (leakage suspected), memory experiment up to N=9 QEC cycles
+- [Reinforcement Learning Control of Quantum Error Correction](https://arxiv.org/abs/2511.08493) (2025) - [[9,1,3]]-[[49,1,7]] on Superconducting circuit (Willow), Willow; 7.72e-4 logical error per cycle at d=7 (memory up to 150 cycles)
+- [Surface code scaling on heavy-hex superconducting quantum processors](https://arxiv.org/abs/2510.18847) (2025) - [[9,1,3]], [[15,1,3]] with (dX,dZ)=(3,5),(5,3) on Superconducting circuit (ibm_aachen; ibm_marrakesh; ibm_pittsburgh), IBM Heron heavy-hex with bridge ancillas; 37 / 65 embedded qubits
+- [A superconducting surface-code processor with lattice-surgery logical operations](https://arxiv.org/abs/2606.06598) (2026) - 2 x [[9,1,3]] on Superconducting circuit, 125-qubit processor; 3.65% / 2.82% error per cycle (leakage-rejected); round count >= 20; not reported: device name
+- [Demonstration of Logical Error Suppression in a Surface Code Memory on a Cloud-Accessible IBM Superconducting Processor](https://arxiv.org/abs/2610.23840) (2026) - [[9,1,3]]-[[18,1,3]] rotated patches up to (dX,dZ)=(6,3)/(3,6) on Superconducting circuit (ibm_phoenix), IBM Nighthawk r2 (cloud); Lambda 1.68 (Z) / 1.85 (X); 0.22-0.24% per round at protected distance 6
+- [Entangled logical qubits on a superconducting quantum processor](https://arxiv.org/abs/2610.32347) (2026) - [[9,1,3]], [[25,1,5]] on Superconducting circuit (ibm_phoenix), IBM ibm_phoenix; ~0.86% per round at d=5; lattice-surgery Bell states and teleportation
+- [Error correction on an array of superconducting qubits with defective components](https://arxiv.org/abs/2607.12118) (2026) - [[9,1,3]], [[25,1,5]] on Superconducting circuit (ibm_miami), IBM ibm_miami; defect exclusion; 1.62% per round at d=5 (0.98% with leakage post-selection)
+- [Magic state cultivation with lattice-surgery escape on superconducting hardware](https://arxiv.org/abs/2611.22035) (2026) - [[25,1,5]] (after color-code cultivation) on Superconducting circuit (ibm_phoenix), IBM Nighthawk; ~0.14% error per round after escape at ~11% retainment; 10 rounds after escape
+- [Quantum error correction with the toric code](https://arxiv.org/abs/2606.04079) (2026) - [[16,1,3]], [[32,1,4]] twisted toric subsystem codes, (dX,dZ)=(4,3),(6,4) on Neutral atoms, Toric code, not planar surface code; 90 cycles (det-8) / 70 (det-16) with reloading every 10 cycles; data/ancilla roles swapped each cycle; 171Yb zone-based processor, mid-circuit measurement with qubit reset and reuse; lower logical error rate for the larger code (Lambda_avg = 1.30 without reloads), which the authors call consistent with sub-threshold behaviour while cautioning against extrapolation; not reported: device name
 
 ### Four-qubit Code
 
 [Error Correction Zoo entry](https://errorcorrectionzoo.org/c/stab_4_2_2)
 
-- [Fault-tolerant quantum error detection](https://arxiv.org/abs/1611.06946) (2016) - [[4,1,2]] on Ion traps
-- [Experimental demonstration of fault-tolerant state preparation with superconducting qubits](https://arxiv.org/abs/1705.09259) (2017) - [[4,1,2]] on Superconducting circuit
-- [Is error detection helpful on IBM 5Q chips ?](https://arxiv.org/abs/1705.08957) (2017) - [[4,2,2]] on Superconducting circuit
-- [Protecting quantum memories using coherent parity check codes](https://arxiv.org/abs/1709.01866) (2017) - [[4,2,2]] on Superconducting circuit
-- [Fault-Tolerant Logical Gates in the IBM Quantum Experience](https://arxiv.org/abs/1806.02359) (2018) - [[4,2,2]] on Superconducting circuit
-- [Testing quantum fault tolerance on small systems](https://arxiv.org/abs/1805.05227) (2018) - [[4,2,2]] on Superconducting circuit
-- [Error detection on quantum computers improves accuracy of chemical calculations](https://arxiv.org/abs/1910.00129) (2019) - [[4,2,2]] on Superconducting circuit
-- [Optical demonstration of quantum fault-tolerant threshold](https://arxiv.org/abs/2012.08927) (2020) - [[4,2,2]] on Photons
+- [Fault-tolerant quantum error detection](https://arxiv.org/abs/1611.06946) (2016) - [[4,1,2]] on Ion traps, not reported: device name
+- [Experimental demonstration of fault-tolerant state preparation with superconducting qubits](https://arxiv.org/abs/1705.09259) (2017) - [[4,1,2]] on Superconducting circuit, not reported: device name
+- [Is error detection helpful on IBM 5Q chips ?](https://arxiv.org/abs/1705.08957) (2017) - [[4,2,2]] on Superconducting circuit (Raven)
+- [Protecting quantum memories using coherent parity check codes](https://arxiv.org/abs/1709.01866) (2017) - [[4,2,2]] on Superconducting circuit (ibmqx4)
+- [Fault-Tolerant Logical Gates in the IBM Quantum Experience](https://arxiv.org/abs/1806.02359) (2018) - [[4,2,2]] on Superconducting circuit (ibmqx5)
+- [Testing quantum fault tolerance on small systems](https://arxiv.org/abs/1805.05227) (2018) - [[4,2,2]] on Superconducting circuit (ibmqx5)
+- [Error detection on quantum computers improves accuracy of chemical calculations](https://arxiv.org/abs/1910.00129) (2019) - [[4,2,2]] on Superconducting circuit (ibmq_20_tokyo)
+- [Optical demonstration of quantum fault-tolerant threshold](https://arxiv.org/abs/2012.08927) (2020) - [[4,2,2]] on Photons, not reported: device name
 - [Resource Optimal Realization of Fault-Tolerant Quantum Circuit](https://ieeexplore.ieee.org/document/9171796) (2020) - [[4,2,2]] on Superconducting circuit
-- [Experimental Characterization of Fault-Tolerant Circuits in Small-Scale Quantum Processors](https://arxiv.org/abs/2112.04076) (2021) - [[4,2,2]] on Superconducting circuit
-- [Exponential suppression of bit or phase flip errors with repetitive error correction](https://arxiv.org/abs/2102.06132) (2021) - [[4,1,2]] on Superconducting circuit
-- [Comparative analysis of error mitigation techniques for variational quantum eigensolver implementations on IBM quantum system](https://arxiv.org/abs/2206.07907) (2022) - [[4,2,2]] on Superconducting circuit
-- [Encoding a magic state with beyond break-even fidelity](https://arxiv.org/abs/2305.13581) (2023) - [[4,2,2]] on Superconducting circuit
-- [End-to-End Quantum Simulation of a Chemical System](https://arxiv.org/abs/2409.05835) (2024) - [[4,2,2]] on Ion traps, Error detection yielded a 3% rejection
+- [Experimental Characterization of Fault-Tolerant Circuits in Small-Scale Quantum Processors](https://arxiv.org/abs/2112.04076) (2021) - [[4,2,2]] on Superconducting circuit (ibmq_santiago; ibmq_casablanca)
+- [Exponential suppression of bit or phase flip errors with repetitive error correction](https://arxiv.org/abs/2102.06132) (2021) - [[4,1,2]] on Superconducting circuit (Sycamore)
+- [Comparative analysis of error mitigation techniques for variational quantum eigensolver implementations on IBM quantum system](https://arxiv.org/abs/2206.07907) (2022) - [[4,2,2]] on Superconducting circuit (ibmq_toronto)
+- [Encoding a magic state with beyond break-even fidelity](https://arxiv.org/abs/2305.13581) (2023) - [[4,2,2]] on Superconducting circuit (ibm_peekskill)
+- [End-to-End Quantum Simulation of a Chemical System](https://arxiv.org/abs/2409.05835) (2024) - [[4,2,2]] on Ion traps (H1-1), Error detection yielded a 3% rejection
 rate and the use of teleportation flags was responsible for the additional 50% rejection rate.
-- [Fault-Tolerant Operation and Materials Science with Neutral Atom Logical Qubits](https://arxiv.org/abs/2412.07670) (2024) - [[4,2,2]] on Neutral atoms
-- [Logical computation demonstrated with a neutral atom quantum processor](https://arxiv.org/abs/2411.11822) (2024) - [[4,1,2]], [[4,2,2]] on Neutral atoms
-- [Error detection without post-selection in adaptive quantum circuits](https://doi.org/10.48550/arXiv.2509.25326) (2025) - [[4,2,2]] on Ion traps, Quantinuum H2-2, adaptive logical simulation, detected errors converted into random resets instead of post-selection, 4 ancilla qubits reused, qubit-reuse compilation, break-even for t<=6; 1000 shots
+- [Fault-Tolerant Operation and Materials Science with Neutral Atom Logical Qubits](https://arxiv.org/abs/2412.07670) (2024) - [[4,2,2]] on Neutral atoms, not reported: device name
+- [Logical computation demonstrated with a neutral atom quantum processor](https://arxiv.org/abs/2411.11822) (2024) - [[4,1,2]], [[4,2,2]] on Neutral atoms, not reported: device name
+- [Error detection without post-selection in adaptive quantum circuits](https://doi.org/10.48550/arXiv.2509.25326) (2025) - [[4,2,2]] on Ion traps (H2-2), Quantinuum H2-2, adaptive logical simulation, detected errors converted into random resets instead of post-selection, 4 ancilla qubits reused, qubit-reuse compilation, break-even for t<=6; 1000 shots
 
 ### Bacon-Shor Code
 
 [Error Correction Zoo entry](https://errorcorrectionzoo.org/c/bacon_shor)
 
-- [Fault-Tolerant Operation of a Quantum Error-Correction Code](https://arxiv.org/abs/2009.11482) (2020) - [[9,1,3]] on Ion traps
-- [Quantum teleportation of physical qubits into logical code-spaces](https://arxiv.org/abs/2009.06242) (2020) - [[9,1,3]] on Photons
-- [Logical computation demonstrated with a neutral atom quantum processor](https://arxiv.org/abs/2411.11822) (2024) - [[9,1,3]] on Neutral atoms
+- [Fault-Tolerant Operation of a Quantum Error-Correction Code](https://arxiv.org/abs/2009.11482) (2020) - [[9,1,3]] on Ion traps, not reported: device name
+- [Quantum teleportation of physical qubits into logical code-spaces](https://arxiv.org/abs/2009.06242) (2020) - [[9,1,3]] on Photons, not reported: device name
+- [Logical computation demonstrated with a neutral atom quantum processor](https://arxiv.org/abs/2411.11822) (2024) - [[9,1,3]] on Neutral atoms, not reported: device name
 
 ### Cluster State
 
 [Error Correction Zoo entry](https://errorcorrectionzoo.org/c/cluster_state)
 
-- [A quantum processor based on coherent transport of entangled atom arrays](https://arxiv.org/abs/2112.03923) (2021) - 1D with 12 qubits on Neutral atoms
+- [A quantum processor based on coherent transport of entangled atom arrays](https://arxiv.org/abs/2112.03923) (2021) - 1D with 12 qubits on Neutral atoms, not reported: device name
 
 ### Carbon Code
 
