@@ -10,7 +10,7 @@ import {
 } from '@tanstack/react-table';
 import { ArrowDown, ArrowUp, ArrowUpDown, ExternalLink } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { platformColor, type Row } from '@/lib/data';
+import { config, platformColor, type Row } from '@/lib/data';
 import { cn } from 'cn';
 
 interface Props {
@@ -76,6 +76,14 @@ export function DataTable({ rows, columns, primary, initialSort = 'Year' }: Prop
           cell: ({ getValue }) => {
             const v = getValue<string>();
             if (c === 'Platform') return <PlatformCell value={v} />;
+            const zooId = c === 'Code Name' ? config.code_zoo_ids?.[v] : undefined;
+            if (zooId)
+              return (
+                <a href={`https://errorcorrectionzoo.org/c/${zooId}`} target="_blank" rel="noopener" title="Error Correction Zoo entry" className="group inline-flex items-center gap-1 whitespace-nowrap hover:underline">
+                  {v}
+                  <ExternalLink className="size-3 shrink-0 opacity-0 transition-opacity group-hover:opacity-60" />
+                </a>
+              );
             const long = v.length > 60;
             return <span className={cn(long ? 'block min-w-[16rem] max-w-[26rem] whitespace-normal text-xs text-muted-foreground' : 'whitespace-nowrap')}>{v}</span>;
           },
