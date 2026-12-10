@@ -43,6 +43,7 @@ companies:
   - Boeing
   - Bruker
   - China Telecom Quantum Information Technology Group
+  - EdenCode
   - Element Six
   - Google DeepMind
   - Google Quantum AI
@@ -58,13 +59,16 @@ companies:
   - NEC
   - NTT
   - Nvidia
+  - Origin Quantum
   - Oxford Ionics
   - Pasqal
   - Q-CTRL
+  - qBraid
   - Qosmos
   - QuEra
   - Quandela
   - Quantinuum
+  - Quantonation
   - Quantum Elements
   - QuantumCTek
   - Quemix
@@ -88,6 +92,9 @@ code_colors:
   Steane Code: "#C5C3C8" # Pastel Lavender
   Bell State: "#FFC107" # Vibrant Orange
   Cluster State: "#95A5A6" # Cool Gray
+  Heavy-hexagon Code: "#1ABC9C" # Teal
+  Post-selected PI Code: "#D35400" # Burnt Orange
+  GSE Code: "#8E44AD" # Amethyst
 
 # Error Correction Zoo page of each QEC code: https://errorcorrectionzoo.org/c/<id>
 code_zoo_ids:
@@ -100,6 +107,9 @@ code_zoo_ids:
   Cluster State: cluster_state
   Carbon Code: carbon
   Steane Code: steane
+  Heavy-hexagon Code: heavy_hex
+  Post-selected PI Code: ampdamp_post_selected
+  GSE Code: fermions_into_qubits # no GSE page; parent fermion-into-qubit family
 
 # Plotly specific settings
 plot_settings:
