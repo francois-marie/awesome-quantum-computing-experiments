@@ -40,7 +40,7 @@ def build_comment(
             lines.append(f"  ![{png.stem}]({url})")
         lines.append("")
 
-    lines.append("### Tweet draft")
+    lines.append("### Rows added or changed")
     lines.append("")
     for rows in diff.values():
         for row in rows:
@@ -49,11 +49,6 @@ def build_comment(
             platform = row.get("Platform", "")
             link = row.get("Link", "")
             lines.append(f"- **{title}** ({year}, {platform}) - {link}")
-    lines.append("")
-    lines.append(
-        "> Copy an image URL above into your tweet to showcase "
-        "where the new paper lands on the timeline."
-    )
 
     Path(output_path).write_text("\n".join(lines), encoding="utf-8")
 
