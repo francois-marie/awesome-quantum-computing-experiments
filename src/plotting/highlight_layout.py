@@ -4,12 +4,18 @@ from __future__ import annotations
 
 import copy
 import re
+import textwrap
 from typing import Any
 
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
+from src.plotting.highlight import place_highlight_labels
+
 _LEGEND_IDS = ("legend", "legend2", "legend3", "legend4")
+# Axis keys that carry scale and tick labels (e.g. the QEC timeline's category years and code names).
+_AXIS_SCALE_KEYS = ("type", "categoryorder", "categoryarray", "tickmode", "tickvals", "ticktext")
+TITLE_WRAP_CHARS = 50
 
 _PLATFORM_ABBREVIATIONS = (
     ("Superconducting circuit", "SC circuit"),
@@ -109,6 +115,10 @@ def _axis_title_text(axis_layout: Any) -> str | None:
     if isinstance(title, str):
         return title
     return title.get("text") if isinstance(title, dict) else title.text
+
+
+def _axis_scale(axis_layout: Any) -> dict[str, Any]:
+    return {key: axis_layout[key] for key in _AXIS_SCALE_KEYS if axis_layout[key] is not None}
 
 
 def tighten_xaxis_year_range(fig: go.Figure, row: int, col: int) -> None:
@@ -213,6 +223,7 @@ def apply_highlight_portrait_layout(
     }
 
     subplot.update_xaxes(
+        **_axis_scale(orig.xaxis),
         title_text=_axis_title_text(orig.xaxis) or "Year",
         showgrid=orig.xaxis.showgrid,
         gridcolor=orig.xaxis.gridcolor,
@@ -220,10 +231,9 @@ def apply_highlight_portrait_layout(
         col=1,
         **axis_font,
     )
-    yaxis_type = orig.yaxis.type if orig.yaxis.type is not None else "linear"
     subplot.update_yaxes(
+        **{"type": "linear", **_axis_scale(orig.yaxis)},
         title_text=_axis_title_text(orig.yaxis),
-        type=yaxis_type,
         showgrid=orig.yaxis.showgrid,
         gridcolor=orig.yaxis.gridcolor,
         row=1,
@@ -234,10 +244,12 @@ def apply_highlight_portrait_layout(
     subplot.update_yaxes(visible=False, row=2, col=1)
 
     title_dict = None
+    title_lines = [""]
     if orig.title is not None:
         title_text = orig.title.text if hasattr(orig.title, "text") else orig.title
+        title_lines = textwrap.wrap(title_text or "", TITLE_WRAP_CHARS) or [""]
         title_dict = dict(
-            text=title_text,
+            text="<br>".join(title_lines),
             font=dict(
                 size=title_size,
                 color=plot_settings["font"]["color"],
@@ -276,7 +288,7 @@ def apply_highlight_portrait_layout(
         "plot_bgcolor": orig.plot_bgcolor,
         "paper_bgcolor": orig.paper_bgcolor,
         "margin": {
-            "t": margins["top"],
+            "t": margins["top"] + (len(title_lines) - 1) * title_size * 1.5,
             "b": 4,
             "l": margins["left"],
             "r": margins["right"],
@@ -299,5 +311,18 @@ def apply_highlight_portrait_layout(
 
     subplot.update_layout(**layout_update)
 
-    tighten_xaxis_year_range(subplot, row=1, col=1)
+    if orig.xaxis.type != "category":  # a numeric year range would hide every category
+        tighten_xaxis_year_range(subplot, row=1, col=1)
+
+    # Rough plot-area size: figure minus margins, tick labels and axis titles.
+    tick_chars = max((len(str(t)) for t in orig.yaxis.ticktext or []), default=5)
+    plot_width = (
+        export["width"] - margins["left"] - margins["right"]
+        - tick_chars * 0.6 * tick_size - 1.5 * body_size
+    )
+    plot_height = (
+        (export["height"] - layout_update["margin"]["t"]) * (1.0 - band) * 0.92
+        - tick_size * 1.5 - 1.5 * body_size
+    )
+    place_highlight_labels(subplot, plot_width, plot_height)
     return subplot

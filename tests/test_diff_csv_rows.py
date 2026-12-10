@@ -7,7 +7,12 @@ from pathlib import Path
 
 import pytest
 
-from scripts.diff_csv_rows import _added_rows, _is_missing_path_at_ref, diff_csv_rows
+from scripts.diff_csv_rows import (
+    _added_rows,
+    _is_missing_path_at_ref,
+    _number_papers,
+    diff_csv_rows,
+)
 
 
 def test_is_missing_path_at_ref_detects_absent_file():
@@ -194,3 +199,25 @@ def test_diff_csv_rows_raises_on_invalid_base_ref(tmp_path):
             ["data/sample.csv"],
             repo_root=str(repo),
         )
+
+
+def test_added_rows_marks_new_and_changed_papers():
+    base = "Article Title,Year,Link\nOld Paper,2023,http://a\nRenamed,2022,http://r\n"
+    head = (
+        "Article Title,Year,Link\n"
+        "Old Paper,2023,http://a-fixed\n"
+        "Renamed better,2022,http://r\n"
+        "New Paper,2024,http://b\n"
+    )
+    status = {r["Article Title"]: r["Highlight Status"] for r in _added_rows(base, head)}
+    assert status == {"Old Paper": "changed", "Renamed better": "changed", "New Paper": "new"}
+
+
+def test_number_papers_shares_numbers_across_tables():
+    result = {
+        "data/a.csv": [{"Article Title": "P1"}, {"Article Title": "P2"}, {"Article Title": "P1"}],
+        "data/b.csv": [{"Article Title": "P2 "}, {"Article Title": "P3"}],
+    }
+    _number_papers(result)
+    numbers = [[r["Highlight #"] for r in rows] for rows in result.values()]
+    assert numbers == [[1, 2, 1], [2, 3]]

@@ -9,6 +9,10 @@ import subprocess
 import sys
 from pathlib import Path
 
+# Read by src/plotting/highlight.py and scripts/build_pr_highlight_comment.py.
+NUMBER_KEY = "Highlight #"
+STATUS_KEY = "Highlight Status"
+
 
 def _is_missing_path_at_ref(stderr: str, csv_path: str) -> bool:
     """True when git show failed because the path is absent at that ref."""
@@ -64,6 +68,8 @@ def _added_rows(base_content: str | None, head_content: str) -> list[dict[str, s
     head_rows = _read_csv_rows(head_content)
 
     base_tuples = {_row_tuple(row) for row in base_rows}
+    base_links = {row.get("Link", "").strip() for row in base_rows} - {""}
+    base_titles = {row.get("Article Title", "").strip() for row in base_rows}
     added: list[dict[str, str]] = []
     seen: set[tuple[tuple[str, str], ...]] = set()
 
@@ -74,6 +80,11 @@ def _added_rows(base_content: str | None, head_content: str) -> list[dict[str, s
         if not row.get("Article Title", "").strip():
             continue
         seen.add(row_t)
+        known = (
+            row.get("Link", "").strip() in base_links
+            or row["Article Title"].strip() in base_titles
+        )
+        row[STATUS_KEY] = "changed" if known else "new"
         added.append(row)
 
     return added
@@ -98,7 +109,17 @@ def diff_csv_rows(
         if added:
             result[csv_path] = added
 
+    _number_papers(result)
     return result
+
+
+def _number_papers(result: dict[str, list[dict]]) -> None:
+    """Give each paper one number, shared across tables, for plot labels and the comment."""
+    numbers: dict[str, int] = {}
+    for rows in result.values():
+        for row in rows:
+            title = row["Article Title"].strip()
+            row[NUMBER_KEY] = numbers.setdefault(title, len(numbers) + 1)
 
 
 def main() -> None:

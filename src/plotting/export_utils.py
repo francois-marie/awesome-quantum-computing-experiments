@@ -59,7 +59,10 @@ def _export_figure(fig, output_path, format, width=800, height=600, scale=2):
         scale: Scale factor for the image (higher values = higher resolution)
     
     Returns:
-        Path to the saved file or None if export failed
+        Path to the saved file
+
+    Raises on failure (e.g. no Chrome for Kaleido): a placeholder file would
+    overwrite a good image and hide the error.
     """
     # Configure renderer - handle case where Kaleido is not available
     try:
@@ -68,29 +71,9 @@ def _export_figure(fig, output_path, format, width=800, height=600, scale=2):
     except (AttributeError, TypeError):
         # Handle cases where Kaleido is not properly initialized
         pass
-    
-    # Export the figure
-    try:
-        write_image(
-            fig, 
-            output_path, 
-            format=format, 
-            width=width, 
-            height=height, 
-            scale=scale,
-            engine='kaleido',
-            validate=True
-        )
-        return output_path
-    except (ValueError, ImportError, Exception) as e:
-        # Handle cases where Kaleido is not available or export fails
-        print(f"Warning: Could not export figure to {format.upper()} format: {e}")
-        print("This is expected in CI environments without display capabilities.")
-        # Create the output directory and an empty file to indicate the export was attempted
-        ensure_directory_exists(os.path.dirname(output_path))
-        with open(output_path, 'w') as f:
-            f.write(f"# Export failed: {e}\n")
-        return None
+
+    write_image(fig, output_path, format=format, width=width, height=height, scale=scale, validate=True)
+    return output_path
 
 def export_figure_to_pdf(fig, filename, output_dir='out/pdf', width=800, height=600, scale=2):
     """
