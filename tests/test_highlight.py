@@ -324,3 +324,74 @@ def test_apply_highlight_portrait_layout():
     assert highlight_traces
     assert highlight_traces[0].showlegend is False
     assert highlight_traces[0].text == ("Doe et al.",)
+
+
+def test_add_highlight_trace_numbers_and_marks_changed_rows():
+    fig = go.Figure()
+    df = pd.DataFrame({
+        "Year": [2024, 2024, 2020],
+        "Entangled State Error": [0.01, 0.01, 0.1],
+        "Article Title": ["A", "B", "C"],
+        "First Author": ["Smith", "Jones", "Lee"],
+        "Link": ["https://a", "https://b", "https://c"],
+        "Highlight #": [2, 1, 3],
+        "Highlight Status": ["changed", "new", "changed"],
+    })
+    add_highlight_trace(fig, df, "Year", "Entangled State Error", ["Article Title", "Link"], None)
+    # Stars on the same point share one trace, so their numbers can't overlap.
+    assert [t.text for t in fig.data] == [("1, 2",), ("3",)]
+    assert all(is_highlight_trace(t) for t in fig.data)
+    assert fig.data[0].marker.symbol == "star"  # any new paper there -> filled star
+    assert fig.data[1].marker.symbol == "star-open"  # only changed rows -> hollow star
+
+
+def test_portrait_layout_keeps_timeline_axes():
+    highlight_df = pd.DataFrame({
+        "Article Title": ["Highlight Paper"],
+        "First Author": ["Doe"],
+        "Link": ["https://arxiv.org/abs/hl"],
+        "Year": [2024],
+        "Platform": ["Ion traps"],
+        "Code Parameters": ["[[9,1,3]]"],
+        "Code Name": ["Surface Code"],
+        "Notes": [""],
+    })
+    plot = QECTimelineScatterPlot(highlight_rows=highlight_df, skip_export=True)
+    plot.create_plot()
+    fig = apply_highlight_portrait_layout(plot.fig, plot.plot_settings)
+    assert fig.layout.xaxis.type == "category"
+    assert fig.layout.xaxis.categoryarray == plot.fig.layout.xaxis.categoryarray
+    assert fig.layout.xaxis.range is None  # a numeric year range breaks a category axis
+    assert fig.layout.yaxis.ticktext == plot.fig.layout.yaxis.ticktext
+    assert "<br>" in fig.layout.title.text  # long titles wrap instead of being cut off
+    assert fig.layout.margin.t > plot.plot_settings["layout"]["highlight_margin"]["top"]
+
+
+def test_place_highlight_labels_keeps_neighbours_apart():
+    from src.plotting.highlight import (
+        HIGHLIGHT_MARKER_SIZE,
+        _label_box,
+        _overlap,
+        _star_pixels,
+        place_highlight_labels,
+    )
+
+    fig = go.Figure(go.Scatter(x=[0, 40], y=[0, 8]))  # background data sets the axis bounds
+    df = pd.DataFrame({
+        "n": [7, 9, 9, 9, 9],
+        "d": [3, 3, 3, 3, 3],
+        "Article Title": list("ABCDE"),
+        "Highlight #": [1, 7, 8, 9, 10],
+    })
+    add_highlight_trace(fig, df, "n", "d", ["Article Title"], None)
+    place_highlight_labels(fig, plot_width=600, plot_height=800)
+
+    traces = [t for t in fig.data if is_highlight_trace(t)]
+    points = _star_pixels(fig, 600, 800)
+    r = HIGHLIGHT_MARKER_SIZE / 2
+    stars = [(x - r, y - r, x + r, y + r) for x, y in points]
+    labels = [_label_box(x, y, t.text[0], t.textposition) for t, (x, y) in zip(traces, points)]
+    assert [t.text for t in traces] == [("1",), ("7, 8, 9, 10",)]
+    for i, box in enumerate(labels):
+        others = labels[:i] + labels[i + 1:] + stars
+        assert not any(_overlap(box, o) for o in others), [t.textposition for t in traces]

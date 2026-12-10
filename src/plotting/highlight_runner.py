@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from src.plotting.highlight import NUMBER_COL, STATUS_COL
 from src.plotting.highlight_layout import (
     apply_highlight_portrait_layout,
     highlight_export_settings,
@@ -53,6 +54,20 @@ def _match_processed_rows(
     return plot_data[plot_data.apply(is_match, axis=1)]
 
 
+def _with_highlight_info(rows: pd.DataFrame, identifiers: pd.DataFrame) -> pd.DataFrame:
+    """Copy each paper's number and new/changed status (matched by title) onto plot rows."""
+    info: dict[str, dict] = {}
+    for ident in identifiers.to_dict("records"):
+        title = str(ident.get("Article Title", "")).strip()
+        if title not in info or ident.get(STATUS_COL) == "new":
+            info[title] = ident
+    rows = rows.copy()
+    titles = rows["Article Title"].astype(str).str.strip()
+    for col in (NUMBER_COL, STATUS_COL):
+        rows[col] = titles.map(lambda t, col=col: info.get(t, {}).get(col))
+    return rows
+
+
 def _instantiate_plot(
     module_name: str,
     class_name: str,
@@ -72,7 +87,7 @@ def _resolve_highlight_rows(
     if match_strategy == "raw":
         return raw_highlight if not raw_highlight.empty else None
     if match_strategy == "processed_match":
-        return matched if not matched.empty else None
+        return _with_highlight_info(matched, raw_highlight) if not matched.empty else None
     raise ValueError(f"Unknown highlight match_strategy: {match_strategy}")
 
 
