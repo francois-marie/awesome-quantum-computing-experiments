@@ -9,6 +9,7 @@ on:
       - 'src/plotting/**'
       - 'config.yaml'
       - 'scripts/fetch_research_groups.py'
+      - '.github/workflows/plots.yml'
   workflow_dispatch:
 
 jobs:
@@ -41,6 +42,7 @@ jobs:
             - 'config.yaml'
             - 'src/plotting/base.py'
             - 'src/plotting/export_utils.py'
+            - '.github/workflows/plots.yml'
 
     - name: Set up Python
       uses: actions/setup-python@v4
@@ -110,7 +112,7 @@ jobs:
       # The website (site/) reads out/figures/*.json at build time and the
       # README embeds out/png/*.png, so both are committed back to main.
       run: |
-        git add out/figures out/png out/pdf data/research_groups.csv
+        git add out/figures out/png out/pdf out/fitting_stats data/research_groups.csv
         if git diff --cached --quiet; then
           echo "Figures already up to date."
           exit 0
