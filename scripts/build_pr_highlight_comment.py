@@ -23,10 +23,21 @@ def build_comment(
     highlight_path = Path(highlights_dir)
     png_files = sorted(highlight_path.glob("*.png")) if highlight_path.exists() else []
 
+    # Numbers and statuses come from scripts/diff_csv_rows.py.
+    papers: dict[int, dict] = {}
+    for csv_path, rows in diff.items():
+        table = Path(csv_path).stem
+        for row in rows:
+            paper = papers.setdefault(row["Highlight #"], {"row": row, "tables": {}})
+            if paper["tables"].get(table) != "new":
+                paper["tables"][table] = row["Highlight Status"]
+
+    # A lone paper is labelled by author instead (see highlight_runner.py).
+    numbers_note = "Numbers on the plots match the list below. " if len(papers) > 1 else ""
     lines = [
         "## Highlight plots for this PR",
         "",
-        "Numbers on the plots match the list below. A filled red star is a new paper, "
+        f"{numbers_note}A filled red star is a new paper, "
         "a hollow one a paper already in the database whose rows changed.",
         "",
     ]
@@ -39,15 +50,6 @@ def build_comment(
             lines.append(f"- **{png.stem}**: [PNG]({url})")
             lines.append(f"  ![{png.stem}]({url})")
         lines.append("")
-
-    # Numbers and statuses come from scripts/diff_csv_rows.py.
-    papers: dict[int, dict] = {}
-    for csv_path, rows in diff.items():
-        table = Path(csv_path).stem
-        for row in rows:
-            paper = papers.setdefault(row["Highlight #"], {"row": row, "tables": {}})
-            if paper["tables"].get(table) != "new":
-                paper["tables"][table] = row["Highlight Status"]
 
     lines.append("### Papers")
     lines.append("")
