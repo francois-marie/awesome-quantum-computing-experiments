@@ -73,6 +73,16 @@ jobs:
         keep_files: true
         commit_message: "Update PR preview plots for #${{ github.event.pull_request.number }}"
 
+    - name: Find the preview commit
+      # The comment links images at this commit: they stay visible after the
+      # cleanup job deletes the folder, and the CDN never serves stale copies.
+      id: assets
+      if: steps.diff.outputs.has_changes == 'true'
+      run: |
+        sha=$(git ls-remote origin refs/heads/gh-pages-assets | cut -f1)
+        test -n "$sha"
+        echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
     - name: Build PR comment body
       if: steps.diff.outputs.has_changes == 'true'
       run: |
@@ -81,7 +91,7 @@ jobs:
           /tmp/comment_body.md \
           "${{ github.repository }}" \
           "${{ github.event.pull_request.number }}" \
-          "${{ github.event.pull_request.head.sha }}" \
+          "${{ steps.assets.outputs.sha }}" \
           out/png/highlights
 
     - name: Post sticky PR comment

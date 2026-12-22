@@ -1,5 +1,5 @@
 from .base import BasePlot
-from .highlight import add_highlight_trace
+from .highlight import NUMBER_COL, STATUS_COL, add_highlight_trace
 import plotly.express as px
 import plotly.utils
 import json
@@ -35,6 +35,8 @@ class QECTimelineScatterPlot(BasePlot):
         texts: list = []
         links: list = []
         authors: list = []
+        numbers: list = []
+        statuses: list = []
 
         for _, row in hl.iterrows():
             code = row.get('Code Name', '')
@@ -48,6 +50,8 @@ class QECTimelineScatterPlot(BasePlot):
             texts.append(row.get('Article Title', ''))
             links.append(row.get('Link', ''))
             authors.append(row.get('First Author', ''))
+            numbers.append(row.get(NUMBER_COL))
+            statuses.append(row.get(STATUS_COL))
 
         if not x_vals:
             return
@@ -58,6 +62,8 @@ class QECTimelineScatterPlot(BasePlot):
             'Article Title': texts,
             'First Author': authors,
             'Link': links,
+            NUMBER_COL: numbers,
+            STATUS_COL: statuses,
         })
         add_highlight_trace(
             self.fig,

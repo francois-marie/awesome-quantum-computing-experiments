@@ -17,7 +17,8 @@ official publication. `tests/test_years.py` checks it for arXiv links.
   Transmon, Fluxonium, Cat qubit. Atoms and ions: the element, as in `physical_qubits.csv`
   (Rubidium, Cesium, Ytterbium, Calcium). NMR: the molecule. NV: the spins used. Photons: the
   degrees of freedom. If the paper only names a commercial device, use that device's qubit type
-  (IBM, Google and Zuchongzhi processors use transmons; Quantinuum H1/H2 use ytterbium ions).
+  (IBM, Google and Zuchongzhi processors use transmons; Quantinuum H1/H2 and IonQ Forte use
+  ytterbium ions).
 - Device: the processor's name as the paper prints it (Sycamore, Willow, H1-1, Zuchongzhi 2.1);
   IBM backends use IBM's identifier (`ibmqx5`, `ibm_phoenix`), several devices are separated by
   `; `. A lab-built device with no name gets an empty cell and `not reported: device name` in
