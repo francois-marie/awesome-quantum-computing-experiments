@@ -28,7 +28,7 @@ ARXIV_ID = "2507.03678"
 # (config key, file description, key columns) in display order.
 DATASETS = [
     ("qec", "Quantum error correction experiments",
-     "Code Name, Code Parameters [[n,k,d]], Platform, Year, Research Group"),
+     "Code Name, Code Parameters [[n,k,d]], Platform, Physical system, Device, Year, Research Group"),
     ("msd", "Magic state preparation, distillation and code switching",
      "Magic State, Fidelity, Acceptance Rate, QEC Code, Experiment Type"),
     ("entangled", "Entangled state and two-qubit gate errors",
