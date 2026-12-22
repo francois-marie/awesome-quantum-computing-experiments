@@ -1,10 +1,10 @@
 # Awesome Quantum Computing Experiments
 
-> A curated, machine-readable database of quantum computing experiments, with an emphasis on quantum error correction. 219 entries from 185 papers, every one of them a row in a CSV file.
+> A curated, machine-readable database of quantum computing experiments, with an emphasis on quantum error correction. 220 entries from 186 papers, every one of them a row in a CSV file.
 
 [![CI](https://github.com/francois-marie/awesome-quantum-computing-experiments/actions/workflows/ci.yml/badge.svg)](https://github.com/francois-marie/awesome-quantum-computing-experiments/actions/workflows/ci.yml)
 [![arXiv](https://img.shields.io/badge/arXiv-2507.03678-b31b1b.svg)](https://arxiv.org/abs/2507.03678)
-[![Entries](https://img.shields.io/badge/entries-219-blue.svg)](#the-data)
+[![Entries](https://img.shields.io/badge/entries-220-blue.svg)](#the-data)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 Interactive plots, filterable tables, [platform rankings](https://francoismarieleregent.xyz/awesome-quantum-computing-experiments/rankings) (spider charts, replayable by year) and [research groups](https://francoismarieleregent.xyz/awesome-quantum-computing-experiments/groups) live on the **[website](https://francoismarieleregent.xyz/awesome-quantum-computing-experiments)**. This README is generated from the same data by `make readme`.
@@ -19,7 +19,7 @@ Interactive plots, filterable tables, [platform rankings](https://francoismariel
 | [`msd_exp.csv`](data/msd_exp.csv) | Magic state preparation, distillation and code switching | 15 | Magic State, Fidelity, Acceptance Rate, QEC Code, Experiment Type |
 | [`entangled_state_error_exp.csv`](data/entangled_state_error_exp.csv) | Entangled state and two-qubit gate errors | 43 | Entangled State Error, Platform, Year |
 | [`qubit_count.csv`](data/qubit_count.csv) | Physical qubit count records | 28 | Number of qubits, Platform, Year |
-| [`physical_qubits.csv`](data/physical_qubits.csv) | Coherence times of physical qubits | 45 | Physical system, T1, T2, Platform, Year |
+| [`physical_qubits.csv`](data/physical_qubits.csv) | Coherence times of physical qubits | 46 | Physical system, T1, T2, Platform, Year |
 
 Every file also carries `Article Title`, `First Author`, `Link`, `Year`, `Platform` and free-text `Notes`. A sixth file, [`research_groups.csv`](data/research_groups.csv), maps each paper to its research group and organisation type (industry / academic / mixed); it is generated from [OpenAlex](https://openalex.org) by `make groups` and hand-corrected rows are kept. The full column reference is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) and the submission rules in [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
@@ -395,6 +395,7 @@ Magic states are crucial non-Clifford quantum states that enable universal fault
 - [High-coherence fluxonium qubits manufactured with a wafer-scale-uniformity process](https://doi.org/10.1103/PhysRevApplied.23.044064) (2024) - Fluxonium, T1: 0.001168s, T2: 0.000943s on Superconducting circuit, T1 & T2 for their best device, with a qubit frequency f01 = 197 MHz
 - [Methods to achieve near-millisecond energy relaxation and dephasing times for a superconducting transmon qubit](https://doi.org/10.48550/arXiv.2407.18778) (2024) - Transmon, T1: 0.000425s, T2: 0.000541s on Superconducting circuit, Qubit frequency 2.9 GHz; T1 median 425 us, max 666 +/- 33 us; T2echo median 541 us, max 1057 +/- 138 us
 - [Passive quantum error correction of photon loss at breakeven](https://arxiv.org/abs/2510.19794) (2025) - Binomial encoding, T2: 0.000196s on Superconducting circuit, Passive QEC of photon loss; T2 = logical qubit coherence time (process-fidelity lifetime) 196 ± 1 µs over the last four days vs 186 ± 1 µs for the Fock {0,1} encoding (about 5% beyond breakeven), 191 ± 1 µs averaged over the whole data set; not reported: T1
+- [Silicon dioxide-based Josephson junctions in superconducting qubits](https://arxiv.org/abs/2612.10230) (2026) - Transmon, T1: 0.00252s, T2: 0.00082s on Superconducting circuit, Tantalum-on-silicon with Al/SiO2/Al junctions, best of 12 qubits (Q1, 1.31 GHz): T1 average 2.52 ± 0.32 ms, max 3.42 ± 0.12 ms; T2 = Hahn echo average 0.82 ± 0.24 ms, max 1.56 ± 0.06 ms; T2* average 0.20 ± 0.08 ms; averages over the 12 qubits: T1 0.86 ms, T2 echo 0.53 ms
 
 ### Neutral atoms
 
