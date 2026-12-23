@@ -175,6 +175,13 @@ def generate_highlights_from_payload(
     if not diff_data:
         return []
 
+    # Numbers only help tell several papers apart; without one, a star shows the author.
+    if len({row.get(NUMBER_COL) for rows in diff_data.values() for row in rows}) == 1:
+        diff_data = {
+            path: [{**row, NUMBER_COL: None} for row in rows]
+            for path, rows in diff_data.items()
+        }
+
     Path(HIGHLIGHT_OUTPUT_DIR).mkdir(parents=True, exist_ok=True)
     generated: list[tuple[str, str]] = []
 
