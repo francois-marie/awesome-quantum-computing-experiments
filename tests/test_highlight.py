@@ -20,6 +20,7 @@ from src.plotting.highlight_layout import (
     legend_trace_indices,
     shorten_legend_name,
 )
+from src.plotting.highlight_runner import generate_highlights_from_payload
 from src.plotting.msd_error_evolution_plot import MSDErrorEvolutionPlot
 from src.plotting.msd_plot import MSDPlot
 from src.plotting.nkd_plot import NKDPlot
@@ -395,3 +396,20 @@ def test_place_highlight_labels_keeps_neighbours_apart():
     for i, box in enumerate(labels):
         others = labels[:i] + labels[i + 1:] + stars
         assert not any(_overlap(box, o) for o in others), [t.textposition for t in traces]
+
+
+@pytest.mark.parametrize("titles,labels", [
+    (["Paper A", "Paper A"], [None, None]),  # one paper, even across tables: author name
+    (["Paper A", "Paper B"], [1, 2]),  # several papers: numbers matching the PR comment
+])
+def test_lone_paper_is_labelled_by_author_not_number(mocker, titles, labels):
+    render = mocker.patch("src.plotting.highlight_runner._render_highlight_png", return_value=None)
+    mocker.patch("src.plotting.highlight_runner.Path.mkdir")
+    numbers = {title: i for i, title in enumerate(dict.fromkeys(titles), 1)}
+    tables = ["data/physical_qubits.csv", "data/qubit_count.csv"]
+    generate_highlights_from_payload({
+        table: [{"Article Title": title, "Highlight #": numbers[title]}]
+        for table, title in zip(tables, titles)
+    })
+    seen = {call.args[4][0]["Article Title"]: call.args[4][0]["Highlight #"] for call in render.call_args_list}
+    assert seen == dict(zip(titles, labels))
