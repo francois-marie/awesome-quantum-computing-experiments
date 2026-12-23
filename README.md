@@ -1,10 +1,10 @@
 # Awesome Quantum Computing Experiments
 
-> A curated, machine-readable database of quantum computing experiments, with an emphasis on quantum error correction. 230 entries from 192 papers, every one of them a row in a CSV file.
+> A curated, machine-readable database of quantum computing experiments, with an emphasis on quantum error correction. 231 entries from 193 papers, every one of them a row in a CSV file.
 
 [![CI](https://github.com/francois-marie/awesome-quantum-computing-experiments/actions/workflows/ci.yml/badge.svg)](https://github.com/francois-marie/awesome-quantum-computing-experiments/actions/workflows/ci.yml)
 [![arXiv](https://img.shields.io/badge/arXiv-2507.03678-b31b1b.svg)](https://arxiv.org/abs/2507.03678)
-[![Entries](https://img.shields.io/badge/entries-230-blue.svg)](#the-data)
+[![Entries](https://img.shields.io/badge/entries-231-blue.svg)](#the-data)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 Interactive plots, filterable tables, [platform rankings](https://francoismarieleregent.xyz/awesome-quantum-computing-experiments/rankings) (spider charts, replayable by year) and [research groups](https://francoismarieleregent.xyz/awesome-quantum-computing-experiments/groups) live on the **[website](https://francoismarieleregent.xyz/awesome-quantum-computing-experiments)**. This README is generated from the same data by `make readme`.
@@ -19,7 +19,7 @@ Interactive plots, filterable tables, [platform rankings](https://francoismariel
 | [`msd_exp.csv`](data/msd_exp.csv) | Magic state preparation, distillation and code switching | 16 | Magic State, Fidelity, Acceptance Rate, QEC Code, Experiment Type |
 | [`entangled_state_error_exp.csv`](data/entangled_state_error_exp.csv) | Entangled state and two-qubit gate errors | 43 | Entangled State Error, Platform, Year |
 | [`qubit_count.csv`](data/qubit_count.csv) | Physical qubit count records | 28 | Number of qubits, Platform, Year |
-| [`physical_qubits.csv`](data/physical_qubits.csv) | Coherence times of physical qubits | 48 | Physical system, T1, T2, Platform, Year |
+| [`physical_qubits.csv`](data/physical_qubits.csv) | Coherence times of physical qubits | 49 | Physical system, T1, T2, Platform, Year |
 
 Every file also carries `Article Title`, `First Author`, `Link`, `Year`, `Platform` and free-text `Notes`. A sixth file, [`research_groups.csv`](data/research_groups.csv), maps each paper to its research group and organisation type (industry / academic / mixed); it is generated from [OpenAlex](https://openalex.org) by `make groups` and hand-corrected rows are kept. The full column reference is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) and the submission rules in [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
@@ -429,6 +429,7 @@ Magic states are crucial non-Clifford quantum states that enable universal fault
 - [High-Fidelity Preparation, Gates, Memory, and Readout of a Trapped-Ion Quantum Bit](https://doi.org/10.1103/PhysRevLett.113.220501) (2014) - Hyperfine atomic-clock states, T2: 50.0s on Ion traps
 - [Single-qubit quantum memory exceeding ten-minute coherence time](https://doi.org/10.1038/s41566-017-0007-1) (2017) - S1/2 mF=0 hyperfine levels, T2: 667.0s on Ion traps
 - [Single ion qubit with estimated coherence time exceeding one hour](https://doi.org/10.1038/s41467-020-20330-w) (2020) - S1/2 mF=0 hyperfine levels, T2: 5500.0s on Ion traps
+- [Single-ion logical qubit with strongly biased errors](https://arxiv.org/abs/2612.23715) (2026) - Spin-cat, T2: 0.000131s on Ion traps, 40Ca+ spin-5/2 cat qubit on mJ = ±5/2 of the metastable D5/2 level; T2 = T2* = 131(2) µs, limited by magnetic-field noise; repeated autonomous correction of amplitude errors by sympathetic cooling, below break-even; entangling-gate error biases (erasure fraction 0.961(1), erasure bias about 1000) are projected from single-ion scattering data, no gate was run; not reported: measured T1; the D5/2 natural lifetime of 1.168 s is cited from earlier work
 
 ### Semiconductor
 
