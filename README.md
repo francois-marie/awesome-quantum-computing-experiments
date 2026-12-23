@@ -1,10 +1,10 @@
 # Awesome Quantum Computing Experiments
 
-> A curated, machine-readable database of quantum computing experiments, with an emphasis on quantum error correction. 229 entries from 191 papers, every one of them a row in a CSV file.
+> A curated, machine-readable database of quantum computing experiments, with an emphasis on quantum error correction. 230 entries from 192 papers, every one of them a row in a CSV file.
 
 [![CI](https://github.com/francois-marie/awesome-quantum-computing-experiments/actions/workflows/ci.yml/badge.svg)](https://github.com/francois-marie/awesome-quantum-computing-experiments/actions/workflows/ci.yml)
 [![arXiv](https://img.shields.io/badge/arXiv-2507.03678-b31b1b.svg)](https://arxiv.org/abs/2507.03678)
-[![Entries](https://img.shields.io/badge/entries-229-blue.svg)](#the-data)
+[![Entries](https://img.shields.io/badge/entries-230-blue.svg)](#the-data)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 Interactive plots, filterable tables, [platform rankings](https://francoismarieleregent.xyz/awesome-quantum-computing-experiments/rankings) (spider charts, replayable by year) and [research groups](https://francoismarieleregent.xyz/awesome-quantum-computing-experiments/groups) live on the **[website](https://francoismarieleregent.xyz/awesome-quantum-computing-experiments)**. This README is generated from the same data by `make readme`.
@@ -19,7 +19,7 @@ Interactive plots, filterable tables, [platform rankings](https://francoismariel
 | [`msd_exp.csv`](data/msd_exp.csv) | Magic state preparation, distillation and code switching | 16 | Magic State, Fidelity, Acceptance Rate, QEC Code, Experiment Type |
 | [`entangled_state_error_exp.csv`](data/entangled_state_error_exp.csv) | Entangled state and two-qubit gate errors | 43 | Entangled State Error, Platform, Year |
 | [`qubit_count.csv`](data/qubit_count.csv) | Physical qubit count records | 28 | Number of qubits, Platform, Year |
-| [`physical_qubits.csv`](data/physical_qubits.csv) | Coherence times of physical qubits | 47 | Physical system, T1, T2, Platform, Year |
+| [`physical_qubits.csv`](data/physical_qubits.csv) | Coherence times of physical qubits | 48 | Physical system, T1, T2, Platform, Year |
 
 Every file also carries `Article Title`, `First Author`, `Link`, `Year`, `Platform` and free-text `Notes`. A sixth file, [`research_groups.csv`](data/research_groups.csv), maps each paper to its research group and organisation type (industry / academic / mixed); it is generated from [OpenAlex](https://openalex.org) by `make groups` and hand-corrected rows are kept. The full column reference is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) and the submission rules in [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
@@ -420,6 +420,7 @@ Magic states are crucial non-Clifford quantum states that enable universal fault
 - [A quantum processor based on coherent transport of entangled atom arrays](https://arxiv.org/abs/2112.03923) (2021) - Hyperfine, T1: 4.0s, T2: 1.5s on Neutral atoms
 - [Multi-qubit entanglement and algorithms on a neutral-atom quantum computer](https://doi.org/10.1038/s41586-022-04603-6) (2021) - Hyperfine, T1: 4.0s, T2: 1.0s on Neutral atoms, T2 using a XY8 pulse
 - [A tweezer array with 6100 highly coherent atomic qubits](https://arxiv.org/abs/2403.12021) (2024) - Hyperfine, T1: 119.0s, T2: 12.6s on Neutral atoms
+- [A Continuously Reloaded Alkali-Alkaline-Earth Atom Array](https://arxiv.org/abs/2612.19591) (2026) - Nuclear spin, T2: 15.7s on Neutral atoms, 171Yb nuclear spin (1S0, F = 1/2) in a dual-species 171Yb-87Rb tweezer array; T2 = 15.7(11) s with XY8 decoupling while the Rb trap and imaging light are on, 15.7(9) s in the dark, 0.886(15) s with the Yb trap light on; not reported: T1; the atom survival lifetime is 210(16) s
 - [Spin-Cat Qubit with Biased Noise in an Optical Tweezer Array](https://arxiv.org/abs/2602.22883) (2026) - Spin-cat, T1: 26.0s, T2: 0.094s on Neutral atoms, 173Yb nuclear spin I = 5/2, spin-cat qubit on mF = ±5/2: T2 = Ramsey T2* = 94(10) ms; T1 = 26 (+36/-10) s for mF = -5/2 at near-zero field; single-Clifford gate fidelity 0.961(5), noise bias 18 (+132/-11)
 
 ### Ion traps
