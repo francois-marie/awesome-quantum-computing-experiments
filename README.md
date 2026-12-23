@@ -1,10 +1,10 @@
 # Awesome Quantum Computing Experiments
 
-> A curated, machine-readable database of quantum computing experiments, with an emphasis on quantum error correction. 219 entries from 185 papers, every one of them a row in a CSV file.
+> A curated, machine-readable database of quantum computing experiments, with an emphasis on quantum error correction. 220 entries from 186 papers, every one of them a row in a CSV file.
 
 [![CI](https://github.com/francois-marie/awesome-quantum-computing-experiments/actions/workflows/ci.yml/badge.svg)](https://github.com/francois-marie/awesome-quantum-computing-experiments/actions/workflows/ci.yml)
 [![arXiv](https://img.shields.io/badge/arXiv-2507.03678-b31b1b.svg)](https://arxiv.org/abs/2507.03678)
-[![Entries](https://img.shields.io/badge/entries-219-blue.svg)](#the-data)
+[![Entries](https://img.shields.io/badge/entries-220-blue.svg)](#the-data)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 Interactive plots, filterable tables, [platform rankings](https://francoismarieleregent.xyz/awesome-quantum-computing-experiments/rankings) (spider charts, replayable by year) and [research groups](https://francoismarieleregent.xyz/awesome-quantum-computing-experiments/groups) live on the **[website](https://francoismarieleregent.xyz/awesome-quantum-computing-experiments)**. This README is generated from the same data by `make readme`.
@@ -15,7 +15,7 @@ Interactive plots, filterable tables, [platform rankings](https://francoismariel
 
 | File | What it tracks | Entries | Key columns |
 |---|---|---:|---|
-| [`qec_exp.csv`](data/qec_exp.csv) | Quantum error correction experiments | 88 | Code Name, Code Parameters [[n,k,d]], Platform, Physical system, Device, Year, Research Group |
+| [`qec_exp.csv`](data/qec_exp.csv) | Quantum error correction experiments | 89 | Code Name, Code Parameters [[n,k,d]], Platform, Physical system, Device, Year, Research Group |
 | [`msd_exp.csv`](data/msd_exp.csv) | Magic state preparation, distillation and code switching | 15 | Magic State, Fidelity, Acceptance Rate, QEC Code, Experiment Type |
 | [`entangled_state_error_exp.csv`](data/entangled_state_error_exp.csv) | Entangled state and two-qubit gate errors | 43 | Entangled State Error, Platform, Year |
 | [`qubit_count.csv`](data/qubit_count.csv) | Physical qubit count records | 28 | Number of qubits, Platform, Year |
@@ -107,6 +107,7 @@ Static exports of the interactive website plots. Regenerate them with `make plot
 - [Repeated ancilla reuse for logical computation on a neutral atom quantum computer](https://arxiv.org/abs/2506.09936) (2025) - [3,1,3]-[9,1,9], d=1 on Neutral atoms, Ring repetition code; lost atoms replaced and reservoir reloaded mid-circuit; not reported: device name
 - [A digitally controlled silicon quantum processing unit](https://arxiv.org/abs/2604.16216) (2026) - [5,1,5], d=1 on Semiconductor spins, Silicon exchange-only qubits; 5 data + 2 reused ancillas; not reported: device name
 - [Quantum error correction with the toric code](https://arxiv.org/abs/2606.04079) (2026) - [3,1,3], [7,1,7], d=1 on Neutral atoms, Phase-sensitive repetition-code memory (d = 3, 7) keeping logical information beyond the physical atom lifetime; mid-circuit measurement and atom replacement every cycle, reservoir reloading every 20 cycles, 0.5 s idle per cycle; Half life column holds the logical 1/e lifetimes, 44(1) s (d = 3) and 225(33) s (d = 7); not reported: device name
+- [Reducing Measurement Overhead for Near-Term Quantum Error Correction Demonstrations](https://arxiv.org/abs/2612.36532) (2026) - [3,1,3]-[9,1,9], d=1 on Superconducting circuit (Cepheus-1-108Q), Rigetti Cepheus-1-108Q through Amazon Braket; bit-flip repetition codes d = 3, 5, 7, 9 prepared in logical zero, with R = d repeated parity-check blocks but no mid-circuit measurement or reset: ancillas are read once at the end and the decoder uses only the final data-qubit readout (majority voting, same result as PyMatching), so round count is left empty; terminal logical bit-flip error at d = 9 is 1.714e-5 (24 errors in 1,400,000 shots), best group 8.0e-6; 1.015e-3 at d = 3 to 1.667e-5 at d = 9 on Nov. 19; two d = 5 layouts differ by a factor of about eight (6.79e-3, 8.40e-4); two-qubit gate counts from Table XII; not reported: postselection rate, half life, circuit runtime, total physical gates
 
 ### [[5,1,3]] Perfect Code
 
