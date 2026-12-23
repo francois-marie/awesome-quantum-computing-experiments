@@ -1,5 +1,5 @@
 from .base import BasePlot
-from .highlight import add_highlight_trace
+from .highlight import NUMBER_COL, STATUS_COL, add_highlight_trace
 import numpy as np
 import plotly.graph_objects as go
 import pandas as pd
@@ -36,6 +36,8 @@ class NKDPlot(BasePlot):
                     'Article Title': row.get('Article Title', ''),
                     'First Author': row.get('First Author', ''),
                     'Link': row.get('Link', ''),
+                    NUMBER_COL: row.get(NUMBER_COL),
+                    STATUS_COL: row.get(STATUS_COL),
                 })
         return pd.DataFrame(points)
 
