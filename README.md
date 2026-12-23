@@ -1,10 +1,10 @@
 # Awesome Quantum Computing Experiments
 
-> A curated, machine-readable database of quantum computing experiments, with an emphasis on quantum error correction. 221 entries from 186 papers, every one of them a row in a CSV file.
+> A curated, machine-readable database of quantum computing experiments, with an emphasis on quantum error correction. 222 entries from 187 papers, every one of them a row in a CSV file.
 
 [![CI](https://github.com/francois-marie/awesome-quantum-computing-experiments/actions/workflows/ci.yml/badge.svg)](https://github.com/francois-marie/awesome-quantum-computing-experiments/actions/workflows/ci.yml)
 [![arXiv](https://img.shields.io/badge/arXiv-2507.03678-b31b1b.svg)](https://arxiv.org/abs/2507.03678)
-[![Entries](https://img.shields.io/badge/entries-221-blue.svg)](#the-data)
+[![Entries](https://img.shields.io/badge/entries-222-blue.svg)](#the-data)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 Interactive plots, filterable tables, [platform rankings](https://francoismarieleregent.xyz/awesome-quantum-computing-experiments/rankings) (spider charts, replayable by year) and [research groups](https://francoismarieleregent.xyz/awesome-quantum-computing-experiments/groups) live on the **[website](https://francoismarieleregent.xyz/awesome-quantum-computing-experiments)**. This README is generated from the same data by `make readme`.
@@ -15,7 +15,7 @@ Interactive plots, filterable tables, [platform rankings](https://francoismariel
 
 | File | What it tracks | Entries | Key columns |
 |---|---|---:|---|
-| [`qec_exp.csv`](data/qec_exp.csv) | Quantum error correction experiments | 89 | Code Name, Code Parameters [[n,k,d]], Platform, Physical system, Device, Year, Research Group |
+| [`qec_exp.csv`](data/qec_exp.csv) | Quantum error correction experiments | 90 | Code Name, Code Parameters [[n,k,d]], Platform, Physical system, Device, Year, Research Group |
 | [`msd_exp.csv`](data/msd_exp.csv) | Magic state preparation, distillation and code switching | 16 | Magic State, Fidelity, Acceptance Rate, QEC Code, Experiment Type |
 | [`entangled_state_error_exp.csv`](data/entangled_state_error_exp.csv) | Entangled state and two-qubit gate errors | 43 | Entangled State Error, Platform, Year |
 | [`qubit_count.csv`](data/qubit_count.csv) | Physical qubit count records | 28 | Number of qubits, Platform, Year |
@@ -49,6 +49,7 @@ Static exports of the interactive website plots. Regenerate them with `make plot
 	- [Four-qubit Code](#four-qubit-code)
 	- [Bacon-Shor Code](#bacon-shor-code)
 	- [Cluster State](#cluster-state)
+	- [Bivariate Bicycle Code](#bivariate-bicycle-code)
 	- [Carbon Code](#carbon-code)
 - [Magic State](#magic-state)
 	- [Preparation](#preparation)
@@ -209,6 +210,12 @@ rate and the use of teleportation flags was responsible for the additional 50% r
 [Error Correction Zoo entry](https://errorcorrectionzoo.org/c/cluster_state)
 
 - [A quantum processor based on coherent transport of entangled atom arrays](https://arxiv.org/abs/2112.03923) (2021) - 1D with 12 qubits on Neutral atoms, not reported: device name
+
+### Bivariate Bicycle Code
+
+[Error Correction Zoo entry](https://errorcorrectionzoo.org/c/qcga)
+
+- [Demonstration of low-overhead logical operations on a bivariate bicycle code](https://arxiv.org/abs/2612.22522) (2026) - [[18,4,4]] on Superconducting circuit, 36 frequency-tunable transmons with 108 tunable couplers; 4 logical qubits, circuit distance 3; memory error 5.83(9)% per logical qubit per cycle; transversal Cliffords add 1.17(21)% per logical qubit per gate (interleaved logical RB); shift automorphisms and fold-Hadamard average 6.69% per logical qubit per gate; logical fidelity bounds 64.1-78.0% (GHZ) and 68.6-77.0% (Bell); shots with leakage are discarded: 29.5% kept after 1 cycle, 0.32% after 6 (memory, Table S3); cycle 1,480 ns; average CZ fidelity 99.16% (simultaneous XEB); offline decoding; not reported: device name, half life, circuit runtime, total physical gates, total two-qubit gates
 
 ### Carbon Code
 
