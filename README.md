@@ -1,10 +1,10 @@
 # Awesome Quantum Computing Experiments
 
-> A curated, machine-readable database of quantum computing experiments, with an emphasis on quantum error correction. 223 entries from 186 papers, every one of them a row in a CSV file.
+> A curated, machine-readable database of quantum computing experiments, with an emphasis on quantum error correction. 226 entries from 188 papers, every one of them a row in a CSV file.
 
 [![CI](https://github.com/francois-marie/awesome-quantum-computing-experiments/actions/workflows/ci.yml/badge.svg)](https://github.com/francois-marie/awesome-quantum-computing-experiments/actions/workflows/ci.yml)
 [![arXiv](https://img.shields.io/badge/arXiv-2507.03678-b31b1b.svg)](https://arxiv.org/abs/2507.03678)
-[![Entries](https://img.shields.io/badge/entries-223-blue.svg)](#the-data)
+[![Entries](https://img.shields.io/badge/entries-226-blue.svg)](#the-data)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 Interactive plots, filterable tables, [platform rankings](https://francoismarieleregent.xyz/awesome-quantum-computing-experiments/rankings) (spider charts, replayable by year) and [research groups](https://francoismarieleregent.xyz/awesome-quantum-computing-experiments/groups) live on the **[website](https://francoismarieleregent.xyz/awesome-quantum-computing-experiments)**. This README is generated from the same data by `make readme`.
@@ -15,8 +15,8 @@ Interactive plots, filterable tables, [platform rankings](https://francoismariel
 
 | File | What it tracks | Entries | Key columns |
 |---|---|---:|---|
-| [`qec_exp.csv`](data/qec_exp.csv) | Quantum error correction experiments | 92 | Code Name, Code Parameters [[n,k,d]], Platform, Physical system, Device, Year, Research Group |
-| [`msd_exp.csv`](data/msd_exp.csv) | Magic state preparation, distillation and code switching | 15 | Magic State, Fidelity, Acceptance Rate, QEC Code, Experiment Type |
+| [`qec_exp.csv`](data/qec_exp.csv) | Quantum error correction experiments | 94 | Code Name, Code Parameters [[n,k,d]], Platform, Physical system, Device, Year, Research Group |
+| [`msd_exp.csv`](data/msd_exp.csv) | Magic state preparation, distillation and code switching | 16 | Magic State, Fidelity, Acceptance Rate, QEC Code, Experiment Type |
 | [`entangled_state_error_exp.csv`](data/entangled_state_error_exp.csv) | Entangled state and two-qubit gate errors | 43 | Entangled State Error, Platform, Year |
 | [`qubit_count.csv`](data/qubit_count.csv) | Physical qubit count records | 28 | Number of qubits, Platform, Year |
 | [`physical_qubits.csv`](data/physical_qubits.csv) | Coherence times of physical qubits | 45 | Physical system, T1, T2, Platform, Year |
@@ -49,6 +49,7 @@ Static exports of the interactive website plots. Regenerate them with `make plot
 	- [Four-qubit Code](#four-qubit-code)
 	- [Bacon-Shor Code](#bacon-shor-code)
 	- [Cluster State](#cluster-state)
+	- [Bivariate Bicycle Code](#bivariate-bicycle-code)
 	- [Carbon Code](#carbon-code)
 - [Magic State](#magic-state)
 	- [Preparation](#preparation)
@@ -142,6 +143,7 @@ Static exports of the interactive website plots. Regenerate them with `make plot
 - [Error-corrected phase estimation averaged over variable grids on a trapped-ion quantum computer: hyperacuity spectra of a CO molecule adsorbed onto χ-Fe5C2](https://arxiv.org/abs/2605.29674) (2026) - [[7,1,3]] on Ion traps (H2-2), Quantinuum H2-2; logical QPE circuits in the Steane code with flag-based fault-tolerant encoding (11 physical CNOTs) and offline bit-flip correction, no online error correction, non-fault-tolerant logical rotations; 233 of 8000 shots discarded by the flags (discard ratio 0.029); not reported: number of ancillae, total number of qubits, half life, circuit runtime, total physical gates, total two-qubit gates
 - [Flexible quantum error correction in silicon](https://arxiv.org/abs/2612.31343) (2026) - [[7,1,3]] on Semiconductor spins, Exchange-only silicon processor, 54 quantum dots forming up to 18 triple-dot qubits; Steane code with flagged stabilizers; logical error per round 0.0908(9) (correlated matching, average of both bases); round count read from the axis of Fig. 2b; one round takes 136.325 us; not reported: device name, postselection rate, number of ancillae, half life, circuit runtime, total number of qubits, total physical gates, total two-qubit gates
 - [Improved quantum processor logical error rates via correction and detection](https://www.nature.com/articles/s41586-026-10628-y) (2026) - [[16,4,4]] on Ion traps, Tesseract subsystem colour code from self-dual [[16,6,4]] tesseract code (2 encoded qubits sacrificed as gauge qubits), distance 4, 4 logical qubits; one code block = 18 physical qubits (16 data + 2 reused ancillae); X and Z stabilisers measured in parallel, 8 CNOTs per weight-4 measurement pair = 64 CNOTs/round; Quantinuum H2; up to 5 rounds of post-selected fault-tolerant EC; graph states up to 12 logical qubits (cube graph = 12 logical CNOTs, 12-qubit cat = 11 logical CNOTs); acceptance >=50% (50-90%); logical error ~0.02% per round (2.1e-4/round fit); two-qubit gate count reported only per round (64 CNOTs/round), no per-experiment total tabulated; tesseract experiments from arXiv:2409.04628
+- [Magic gates below the color code threshold](https://arxiv.org/abs/2612.27134) (2026) - [[7,1,3]], [[17,1,5]], [[19,1,5]] on Ion traps (Helios), Quantinuum Helios (98 qubits); color codes at d = 3 and, at d = 5, on the 4.8.8 ([[17,1,5]]) and 6.6.6 ([[19,1,5]]) lattices; Steane-style memory: infidelity per teleportation 1.7e-4 (d = 3), 7.4e-5 (4.8.8) and 8.4e-5 (6.6.6), Lambda = 2.32 (+0.63/-0.50) and 2.03 (+0.55/-0.43), two teleportations per error-correction cycle; teleported logical T gates with real-time decoding: entanglement infidelity 3.5(5)e-4 (4.8.8) and 4.1 (+0.6/-0.5)e-4 (6.6.6), Lambda = 1.8 (+0.4/-0.3) and 1.6 (+0.3/-0.2), sequences of up to 1000 T gates (6.6.6); round count = 80 teleportations of the longest memory, i.e. 40 full cycles; postselection rate = memory shots completed within three state-preparation attempts (d = 3, 4.8.8, 6.6.6); ancillae and qubits = peak in use in the T-gate experiment (d = 3, 4.8.8, 6.6.6); runtime (median) and two-qubit gates (mean) for one 1000-T-gate shot (Table S11); not reported: half life, total physical gates
 - [Quantum error correction well below the color code threshold](https://arxiv.org/abs/2610.24077) (2026) - [[7,1,3]], [[19,1,5]], [[37,1,7]] on Ion traps (Helios-1), Quantinuum Helios; triangular color codes d = 3, 5, 7 (family [[(3d^2+1)/4,1,d]]); memory with r = 20 cycles, 6, 2 and 1 experiments in parallel per shot; logical error per cycle 5.5(4)e-4, 3.8(+1/-0.8)e-5 and 5(+4/-2)e-6 for d = 3, 5, 7 (Tesseract decoder), Lambda = 12(+3/-2); encoded two-qubit Clifford RB at d = 3, 5 with up to 29 syndrome-extraction rounds: 7(+3/-3)e-5 per logical Clifford at d = 5; circuit- and hardware-level leakage reduction, offline decoding; average physical two-qubit error 8.4(2)e-4 with leakage repump; no post-selection described; not reported: postselection rate, number of ancillae, half life, circuit runtime, total physical gates, total two-qubit gates
 
 ### Surface Code
@@ -213,6 +215,12 @@ rate and the use of teleportation flags was responsible for the additional 50% r
 
 - [A quantum processor based on coherent transport of entangled atom arrays](https://arxiv.org/abs/2112.03923) (2021) - 1D with 12 qubits on Neutral atoms, not reported: device name
 
+### Bivariate Bicycle Code
+
+[Error Correction Zoo entry](https://errorcorrectionzoo.org/c/qcga)
+
+- [Demonstration of low-overhead logical operations on a bivariate bicycle code](https://arxiv.org/abs/2612.22522) (2026) - [[18,4,4]] on Superconducting circuit, 36 frequency-tunable transmons with 108 tunable couplers; 4 logical qubits, circuit distance 3; memory error 5.83(9)% per logical qubit per cycle; transversal Cliffords add 1.17(21)% per logical qubit per gate (interleaved logical RB); shift automorphisms and fold-Hadamard average 6.69% per logical qubit per gate; logical fidelity bounds 64.1-78.0% (GHZ) and 68.6-77.0% (Bell); shots with leakage are discarded: 29.5% kept after 1 cycle, 0.32% after 6 (memory, Table S3); cycle 1,480 ns; average CZ fidelity 99.16% (simultaneous XEB); offline decoding; not reported: device name, half life, circuit runtime, total physical gates, total two-qubit gates
+
 ### Carbon Code
 
 [Error Correction Zoo entry](https://errorcorrectionzoo.org/c/carbon)
@@ -237,6 +245,7 @@ Magic states are crucial non-Clifford quantum states that enable universal fault
 - [Logical Magic State Preparation with Fidelity beyond the Distillation Threshold on a Superconducting Quantum Processor](https://doi.org/10.1103/PhysRevLett.131.210603) (2023) - on Superconducting qubits, QEC code: Surface code, magic state: |H>, fidelity: 0.9090-9+9, acceptance rate: 73.41%
 - [Magic State Injection on IBM Quantum Processors Above the Distillation Threshold](https://arxiv.org/abs/2412.01446) (2024) - on Superconducting qubits, QEC code: Surface code, magic state: |H>, fidelity: 0.8806-2+2, acceptance rate: 36.3%
 - [Scaling and logic in the color code on a superconducting quantum processor](https://arxiv.org/abs/2412.14256) (2024) - on Superconducting qubits, QEC code: Steane, magic state: |H>, fidelity: 0.9959-37+38, acceptance rate: 74.6%, Post-selected logical state tomography measurements
+- [Magic gates below the color code threshold](https://arxiv.org/abs/2612.27134) (2026) - on Ion traps, QEC code: Steane, magic state: |H>, fidelity: 0.999923, acceptance rate: 77.86%, Quantinuum Helios; distance-3 |H>_L (Clifford-equivalent to |T>_L) prepared with a flagged circuit, measured by kickback tomography: no error in the 38,929 shots kept out of 50,000, so the fidelity is a lower bound (error < 7.7e-5, one-sided 95% confidence, rule of three)
 #### Magic State: |T>
 
 - [Logical-qubit operations in an error-detecting surface code](https://doi.org/10.1038/s41567-021-01423-9) (2021) - on Superconducting qubits, QEC code: Surface code, magic state: |T>, fidelity: 0.966, acceptance rate: <25%
