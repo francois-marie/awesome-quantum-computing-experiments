@@ -1,11 +1,11 @@
 {
   "data": {
-    "entangled": "8e66208befba9082d88892bd5714c23a94380a7297d550d4ac3cd4e4aae5f42a",
-    "msd": "dfff8f853c9bddbf092fba3b81b3c5b874b068cf775fb3586fd10800f7c06cd6",
-    "physical_qubits": "6d899bb92bc6777122f8f5d9dbae555d24bc9df3a2ce01969b6fe83524a825a0",
-    "qec": "e27960435e4f647382e6e713d9ed49a156b17737c053ee75a5ff9a2d3239e359",
-    "qubit_count": "6299e4534d900d59941692303fc8a6e7c79bcbf517c161a583cd01dd2be4b612",
-    "research_groups": "19df02749b4cbcd81c354fa033a75ca4605b419cbe1bb94a28ce3b184625e9bb"
+    "entangled": "0e87316d59550bc4d66cbc2aae67de2dfbca7ff1bf4dceb04e8540eeae1e41ae",
+    "msd": "59892e38c2c4df80ea98a85d2fd1c24195d93a758a9b3fb34e2bd5b622f24741",
+    "physical_qubits": "ac9116be10839a86ca70c4f08d0815ed938f282eae883e50df6810ea98bcee97",
+    "qec": "d72be9dbdf6251bb46f94f82c2e39971da48c2460753a37ea7bb50ce1798377b",
+    "qubit_count": "7eda8735303d2b1574e0c3f7fbd6773c1ff7e1119a6204ca3fdd66265749e7f0",
+    "research_groups": "3e88a50fef12400331526075f4d2f6b36b0b089b5e889cc74e717c0419765c30"
   },
   "figures": [
     "coherence_times_plot",
@@ -21,6 +21,8 @@
     "qec_platform_sunburst",
     "qec_timeline_aggregated",
     "qubit_count_plot",
+    "rankings_radar",
+    "top_institutions",
     "top_research_groups"
   ]
 }

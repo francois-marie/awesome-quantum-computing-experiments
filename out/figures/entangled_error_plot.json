@@ -92,7 +92,7 @@
     2003,
     2005,
     2008,
-    2016,
+    2015,
     2016,
     2024,
     2025,
@@ -160,15 +160,15 @@
     "width": 2
    },
    "mode": "lines",
-   "name": "Ion traps fit (÷2 every 2.7y)",
+   "name": "Ion traps fit (÷2 every 2.6y)",
    "showlegend": true,
    "x": [
     1998,
     2025
    ],
    "y": [
-    0.17831715600306292,
-    0.0001537277122125627
+    0.17488055005640826,
+    0.00014941594705109626
    ],
    "type": "scatter",
    "textfont": {
@@ -187,13 +187,19 @@
     "https://journals.aps.org/pra/abstract/10.1103/PhysRevA.92.022336",
     "https://arxiv.org/abs/1908.06101",
     "https://arxiv.org/abs/2001.04455",
-    "https://arxiv.org/abs/2305.03406",
+    "https://doi.org/10.1038/s41586-022-04603-6",
     "https://doi.org/10.1038/s41586-023-06481-y",
-    "https://doi.org/10.48550/arXiv.2411.11708",
+    "https://arxiv.org/abs/2305.03406",
     "https://doi.org/10.1103/PRXQuantum.6.010331",
     "https://doi.org/10.1103/PhysRevX.15.011009",
     "https://doi.org/10.48550/arXiv.2408.08288",
-    "https://arxiv.org/abs/2604.25987"
+    "https://doi.org/10.48550/arXiv.2411.11708",
+    "https://arxiv.org/abs/2506.13632",
+    "https://arxiv.org/abs/2604.25987",
+    "https://arxiv.org/abs/2606.05060",
+    "https://arxiv.org/abs/2610.40329",
+    "https://arxiv.org/abs/2603.15561",
+    "https://arxiv.org/abs/2605.21276"
    ],
    "hovertemplate": "<b>%{text}</b><br>Error: %{y}<br>Year: %{x}<br><a href='%{customdata}' target='_blank'>Link</a><extra></extra>",
    "legendgroup": "Neutral atoms",
@@ -216,6 +222,12 @@
      "circle",
      "circle",
      "square",
+     "circle",
+     "square",
+     "square",
+     "square",
+     "square",
+     "square",
      "square",
      "square",
      "square",
@@ -232,26 +244,38 @@
     "Rydberg-blockade controlled-not gate and entanglement in a two-dimensional array of neutral-atom qubits",
     "Parallel implementation of high-fidelity multi-qubit gates with neutral atoms",
     "High-Fidelity Entanglement and Detection of Alkaline-Earth Rydberg Atoms",
-    "Erasure conversion in a high-fidelity Rydberg quantum simulator",
+    "Multi-qubit entanglement and algorithms on a neutral-atom quantum computer",
     "High-fidelity parallel entangling gates on a neutral-atom quantum computer",
-    "High-fidelity universal gates in the 171Yb ground state nuclear spin qubit",
+    "Erasure conversion in a high-fidelity Rydberg quantum simulator",
     "Benchmarking and Fidelity Response Theory of High-Fidelity Rydberg Entangling Gates",
     "Spectroscopy and Modeling of 171Yb Rydberg States for High-Fidelity Two-Qubit Gates",
     "A universal neutral-atom quantum computer with individual optical addressing and non-destructive readout",
-    "High-fidelity entangling gates and nonlocal circuits with neutral atoms"
+    "High-fidelity universal gates in the 171Yb ground state nuclear spin qubit",
+    "High-fidelity entanglement and coherent multi-qubit mapping in an atom array",
+    "High-fidelity entangling gates and nonlocal circuits with neutral atoms",
+    "High-fidelity neutral atom gates leveraging low-rank Hessian optimization",
+    "High-Fidelity Universal Quantum Gates in a Cryogenic Atom Array",
+    "Velocity-Enabled Quantum Computing with Neutral Atoms",
+    "Benchmarking a machine-learning differential equations solver on a neutral-atom logical processor"
    ],
    "x": [
-    2010,
-    2010,
+    2009,
+    2009,
     2015,
     2019,
     2020,
+    2021,
     2023,
     2023,
     2024,
+    2024,
+    2024,
+    2024,
     2025,
-    2025,
-    2025,
+    2026,
+    2026,
+    2026,
+    2026,
     2026
    ],
    "y": [
@@ -260,13 +284,19 @@
     0.21,
     0.03,
     0.01,
-    0.002,
+    0.073,
     0.005,
-    0.006,
+    0.002,
     0.0029,
     0.006,
     0.0066,
-    0.00146
+    0.006,
+    0.0063,
+    0.00146,
+    0.0041,
+    0.0024,
+    0.0126,
+    0.013
    ],
    "type": "scatter",
    "textfont": {
@@ -317,15 +347,89 @@
     "width": 2
    },
    "mode": "lines",
-   "name": "Neutral atoms fit (÷2 every 2.2y)",
+   "name": "Neutral atoms fit (÷2 every 2.6y)",
    "showlegend": true,
    "x": [
-    2010,
+    2009,
     2026
    ],
    "y": [
-    0.34528471499284014,
-    0.002422902091890533
+    0.348385660351824,
+    0.003840481605168373
+   ],
+   "type": "scatter",
+   "textfont": {
+    "family": "Arial"
+   },
+   "hoverlabel": {
+    "font": {
+     "family": "Arial"
+    }
+   }
+  },
+  {
+   "customdata": [
+    "https://arxiv.org/abs/2410.23518"
+   ],
+   "hovertemplate": "<b>%{text}</b><br>Error: %{y}<br>Year: %{x}<br><a href='%{customdata}' target='_blank'>Link</a><extra></extra>",
+   "legendgroup": "Photons",
+   "line": {
+    "color": "#7A288A",
+    "width": 3
+   },
+   "marker": {
+    "color": "#7A288A",
+    "line": {
+     "color": "white",
+     "width": 2
+    },
+    "size": 12,
+    "symbol": [
+     "circle"
+    ]
+   },
+   "mode": "markers",
+   "name": "Photons",
+   "showlegend": false,
+   "text": [
+    "Deterministic and reconfigurable graph state generation with a single solid-state quantum emitter"
+   ],
+   "x": [
+    2024
+   ],
+   "y": [
+    0.2
+   ],
+   "type": "scatter",
+   "textfont": {
+    "family": "Arial"
+   },
+   "hoverlabel": {
+    "font": {
+     "family": "Arial"
+    }
+   }
+  },
+  {
+   "legendgroup": "Photons",
+   "legendrank": 5,
+   "marker": {
+    "color": "#7A288A",
+    "line": {
+     "color": "white",
+     "width": 2
+    },
+    "size": 12,
+    "symbol": "circle"
+   },
+   "mode": "markers",
+   "name": "Photons",
+   "showlegend": true,
+   "x": [
+    null
+   ],
+   "y": [
+    null
    ],
    "type": "scatter",
    "textfont": {
@@ -342,7 +446,9 @@
     "https://doi.org/10.1038/s41586-019-1197-0",
     "https://arxiv.org/abs/2108.02626",
     "https://www.nature.com/articles/s41586-021-04273-w",
-    "https://doi.org/10.48550/arXiv.2506.03567"
+    "https://arxiv.org/abs/2404.08741",
+    "https://doi.org/10.48550/arXiv.2506.03567",
+    "https://arxiv.org/abs/2509.24766"
    ],
    "hovertemplate": "<b>%{text}</b><br>Error: %{y}<br>Year: %{x}<br><a href='%{customdata}' target='_blank'>Link</a><extra></extra>",
    "legendgroup": "Semiconductor spins",
@@ -361,6 +467,8 @@
      "square",
      "square",
      "square",
+     "square",
+     "square",
      "square"
     ]
    },
@@ -371,19 +479,25 @@
     "Fidelity benchmarks for two-qubit gates in silicon",
     "Fast universal quantum control above the fault-tolerance threshold in silicon",
     "Quantum logic with spin qubits crossing the surface code threshold",
-    "An 11-qubit atom processor in silicon"
+    "Grover's algorithm in a four-qubit silicon processor above the fault-tolerant threshold",
+    "An 11-qubit atom processor in silicon",
+    "Demonstration of quantum error detection in a silicon quantum processor"
    ],
    "x": [
-    2019,
+    2018,
     2021,
-    2022,
+    2021,
+    2024,
+    2025,
     2025
    ],
    "y": [
     0.02,
     0.005,
     0.0035,
-    0.001
+    0.0035,
+    0.001,
+    0.0224
    ],
    "type": "scatter",
    "textfont": {
@@ -397,7 +511,7 @@
   },
   {
    "legendgroup": "Semiconductor spins",
-   "legendrank": 5,
+   "legendrank": 7,
    "marker": {
     "color": "#F7DC6F",
     "line": {
@@ -427,22 +541,22 @@
    }
   },
   {
-   "legendrank": 6,
+   "legendrank": 8,
    "line": {
     "color": "#F7DC6F",
     "dash": "dot",
     "width": 2
    },
    "mode": "lines",
-   "name": "Semiconductor spins fit (÷2 every 1.4y)",
+   "name": "Semiconductor spins fit (÷2 every 4.2y)",
    "showlegend": true,
    "x": [
-    2019,
+    2018,
     2025
    ],
    "y": [
-    0.01650833657822222,
-    0.0008883202476538361
+    0.011139212806845447,
+    0.003554114482516835
    ],
    "type": "scatter",
    "textfont": {
@@ -529,7 +643,7 @@
   },
   {
    "legendgroup": "Superconducting circuits",
-   "legendrank": 7,
+   "legendrank": 9,
    "marker": {
     "color": "#2ECC71",
     "line": {
@@ -559,7 +673,7 @@
    }
   },
   {
-   "legendrank": 8,
+   "legendrank": 10,
    "line": {
     "color": "#2ECC71",
     "dash": "dot",

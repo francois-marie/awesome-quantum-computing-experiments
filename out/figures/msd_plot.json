@@ -279,7 +279,7 @@
      "Bacon-Shor",
      "Preparation",
      2020,
-     "https://doi.org/10.1038/s41586-021-03928-y"
+     "https://arxiv.org/abs/2009.11482"
     ],
     [
      "|H>",
@@ -287,6 +287,13 @@
      "Preparation",
      2021,
      "https://doi.org/10.1038/s41586-022-04721-1"
+    ],
+    [
+     "|H>",
+     "Steane",
+     "Preparation",
+     2026,
+     "https://arxiv.org/abs/2612.27134"
     ]
    ],
    "hovertemplate": "<b>%{text}</b><br>Error: %{y:.4f}<br>Acceptance Rate: %{x}%<br>Magic State: %{customdata[0]}<br>QEC Code: %{customdata[1]}<br>Experiment Type: %{customdata[2]}<br>Year: %{customdata[3]}<br><a href='%{customdata[4]}' target='_blank'>Link</a><extra></extra>",
@@ -304,16 +311,19 @@
    "name": "Ion traps (|H>)",
    "showlegend": false,
    "text": [
-    "Fault-tolerant control of an error-corrected qubit",
-    "Demonstration of fault-tolerant universal quantum gate operations"
+    "Fault-Tolerant Operation of a Quantum Error-Correction Code",
+    "Demonstration of fault-tolerant universal quantum gate operations",
+    "Magic gates below the color code threshold"
    ],
    "x": [
     100.0,
-    13.7
+    13.7,
+    77.86
    ],
    "y": [
     0.028000000000000025,
-    0.006000000000000005
+    0.006000000000000005,
+    7.699999999999374e-05
    ],
    "type": "scatter",
    "textfont": {
@@ -329,11 +339,13 @@
    "error_y": {
     "array": [
      0.01200000000000001,
-     0.014000000000000012
+     0.014000000000000012,
+     0.0
     ],
     "arrayminus": [
      0.01200000000000001,
-     0.0050000000000000044
+     0.0050000000000000044,
+     0.0
     ],
     "color": "#FFC107",
     "symmetric": false,
@@ -350,11 +362,13 @@
    "showlegend": false,
    "x": [
     100.0,
-    13.7
+    13.7,
+    77.86
    ],
    "y": [
     0.028000000000000025,
-    0.006000000000000005
+    0.006000000000000005,
+    7.699999999999374e-05
    ],
    "type": "scatter",
    "textfont": {
@@ -561,7 +575,7 @@
      "Surface code",
      "Preparation",
      2023,
-     "https://doi.org/10.1038/s41586-023-06846-3"
+     "https://arxiv.org/abs/2305.13581"
     ]
    ],
    "hovertemplate": "<b>%{text}</b><br>Error: %{y:.4f}<br>Acceptance Rate: %{x}%<br>Magic State: %{customdata[0]}<br>QEC Code: %{customdata[1]}<br>Experiment Type: %{customdata[2]}<br>Year: %{customdata[3]}<br><a href='%{customdata[4]}' target='_blank'>Link</a><extra></extra>",

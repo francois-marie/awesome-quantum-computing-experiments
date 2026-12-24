@@ -42,14 +42,7 @@
      "Bacon-Shor",
      "Preparation",
      "100",
-     "https://doi.org/10.1038/s41586-021-03928-y"
-    ],
-    [
-     "|T>",
-     "Steane",
-     "Preparation",
-     "100",
-     "https://doi.org/10.1103/PhysRevX.11.041058"
+     "https://arxiv.org/abs/2009.11482"
     ],
     [
      "|H>",
@@ -57,6 +50,13 @@
      "Preparation",
      "13.7",
      "https://doi.org/10.1038/s41586-022-04721-1"
+    ],
+    [
+     "|T>",
+     "Steane",
+     "Preparation",
+     "100",
+     "https://doi.org/10.1103/PhysRevX.11.041058"
     ],
     [
      "|T>",
@@ -71,24 +71,33 @@
      "Code Switching",
      "82.58",
      "https://doi.org/10.48550/arXiv.2506.14169"
+    ],
+    [
+     "|H>",
+     "Steane",
+     "Preparation",
+     "77.86",
+     "https://arxiv.org/abs/2612.27134"
     ]
    ],
    "error_y": {
     "array": [
      0.015000000000000013,
      0.01200000000000001,
-     0.006000000000000005,
      0.014000000000000012,
+     0.006000000000000005,
      0.0040000000000000036,
-     0.00026999999999999247
+     0.00026999999999999247,
+     0.0
     ],
     "arrayminus": [
      0.015000000000000013,
      0.01200000000000001,
-     0.006000000000000005,
      0.0050000000000000044,
+     0.006000000000000005,
      0.0040000000000000036,
-     0.00026999999999999247
+     0.00026999999999999247,
+     0.0
     ],
     "color": "#FFC107",
     "symmetric": false,
@@ -108,10 +117,11 @@
     "symbol": [
      "circle",
      "circle",
-     "square",
      "circle",
      "square",
-     "square"
+     "square",
+     "square",
+     "circle"
     ]
    },
    "mode": "markers",
@@ -119,11 +129,12 @@
    "showlegend": false,
    "text": [
     "Experimental purification of two-atom entanglement",
-    "Fault-tolerant control of an error-corrected qubit",
-    "Realization of real-time fault-tolerant quantum error correction",
+    "Fault-Tolerant Operation of a Quantum Error-Correction Code",
     "Demonstration of fault-tolerant universal quantum gate operations",
+    "Realization of real-time fault-tolerant quantum error correction",
     "Experimental fault-tolerant code switching",
-    "Experimental demonstration of high-fidelity logical magic states from code switching"
+    "Experimental demonstration of high-fidelity logical magic states from code switching",
+    "Magic gates below the color code threshold"
    ],
    "x": [
     2006,
@@ -131,15 +142,17 @@
     2021,
     2021,
     2024,
-    2025
+    2025,
+    2026
    ],
    "y": [
     0.371,
     0.028000000000000025,
-    0.02200000000000002,
     0.006000000000000005,
+    0.02200000000000002,
     0.03700000000000003,
-    0.0005100000000000104
+    0.0005100000000000104,
+    7.699999999999374e-05
    ],
    "type": "scatter",
    "textfont": {
@@ -190,15 +203,15 @@
     "width": 2
    },
    "mode": "lines",
-   "name": "Ion traps fit (÷2 every 2.8y)",
+   "name": "Ion traps fit (÷2 every 2.1y)",
    "showlegend": true,
    "x": [
     2006,
-    2025
+    2026
    ],
    "y": [
-    0.47368839860686196,
-    0.004454588761495641
+    0.8418267549735967,
+    0.0013117716915099279
    ],
    "type": "scatter",
    "textfont": {
@@ -313,7 +326,7 @@
      "Surface code",
      "Preparation",
      "17",
-     "https://doi.org/10.1038/s41586-023-06846-3"
+     "https://arxiv.org/abs/2305.13581"
     ],
     [
      "|T>",

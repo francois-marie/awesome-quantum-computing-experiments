@@ -45,7 +45,8 @@
     "https://doi.org/10.1103/PhysRevLett.95.060502",
     "https://doi.org/10.1103/PhysRevLett.113.220501",
     "https://doi.org/10.1038/s41566-017-0007-1",
-    "https://doi.org/10.1038/s41467-020-20330-w"
+    "https://doi.org/10.1038/s41467-020-20330-w",
+    "https://arxiv.org/abs/2612.23715"
    ],
    "hovertemplate": "<b>%{text}</b><br>T2: %{y} s<br>Year: %{x}<br><a href='%{customdata}' target='_blank'>Link</a><extra></extra>",
    "line": {
@@ -68,19 +69,22 @@
     "Long-Lived Qubit Memory Using Atomic Ions",
     "High-Fidelity Preparation, Gates, Memory, and Readout of a Trapped-Ion Quantum Bit",
     "Single-qubit quantum memory exceeding ten-minute coherence time",
-    "Single ion qubit with estimated coherence time exceeding one hour"
+    "Single ion qubit with estimated coherence time exceeding one hour",
+    "Single-ion logical qubit with strongly biased errors"
    ],
    "x": [
     2005,
     2014,
     2017,
-    2021
+    2020,
+    2026
    ],
    "y": [
     14.7,
     50.0,
     667.0,
-    5500.0
+    5500.0,
+    0.000131
    ],
    "type": "scatter",
    "textfont": {
@@ -99,15 +103,15 @@
     "width": 2
    },
    "mode": "lines",
-   "name": "Ion traps T2 fit (x2 every 1.9y)",
+   "name": "Ion traps T2 fit (x2 every -1.8y)",
    "showlegend": true,
    "x": [
     2005,
-    2021
+    2026
    ],
    "y": [
-    8.034081054958786,
-    2617.064887994298
+    947.3154187014184,
+    0.3447431142760936
    ],
    "type": "scatter",
    "textfont": {
@@ -202,9 +206,10 @@
    "customdata": [
     "https://doi.org/10.1103/PhysRevA.75.040301",
     "https://doi.org/10.1103/PhysRevLett.122.173201",
-    "https://doi.org/10.1038/s41586-022-04592-6",
+    "https://arxiv.org/abs/2112.03923",
     "https://doi.org/10.1038/s41586-022-04603-6",
-    "https://doi.org/10.48550/arXiv.2403.12021"
+    "https://arxiv.org/abs/2403.12021",
+    "https://arxiv.org/abs/2602.22883"
    ],
    "hovertemplate": "<b>%{text}</b><br>T1: %{y} s<br>Year: %{x}<br><a href='%{customdata}' target='_blank'>Link</a><extra></extra>",
    "line": {
@@ -227,21 +232,24 @@
     "2000-times repeated imaging of strontium atoms in clock-magic tweezer arrays",
     "A quantum processor based on coherent transport of entangled atom arrays",
     "Multi-qubit entanglement and algorithms on a neutral-atom quantum computer",
-    "A tweezer array with 6100 highly coherent atomic qubits"
+    "A tweezer array with 6100 highly coherent atomic qubits",
+    "Spin-Cat Qubit with Biased Noise in an Optical Tweezer Array"
    ],
    "x": [
-    2007,
-    2019,
-    2022,
-    2022,
-    2024
+    2006,
+    2018,
+    2021,
+    2021,
+    2024,
+    2026
    ],
    "y": [
     3.0,
     420.0,
     4.0,
     4.0,
-    119.0
+    119.0,
+    26.0
    ],
    "type": "scatter",
    "textfont": {
@@ -260,15 +268,15 @@
     "width": 2
    },
    "mode": "lines",
-   "name": "Neutral atoms T1 fit (x2 every 5.9y)",
+   "name": "Neutral atoms T1 fit (x2 every 6.7y)",
    "showlegend": true,
    "x": [
-    2007,
-    2024
+    2006,
+    2026
    ],
    "y": [
-    4.713383552745039,
-    34.80109955052615
+    5.028859461430533,
+    39.629442233161825
    ],
    "type": "scatter",
    "textfont": {
@@ -282,10 +290,13 @@
   },
   {
    "customdata": [
+    "https://arxiv.org/abs/quant-ph/0410037",
     "https://doi.org/10.1103/PhysRevA.75.040301",
-    "https://doi.org/10.1038/s41586-022-04592-6",
+    "https://arxiv.org/abs/2112.03923",
     "https://doi.org/10.1038/s41586-022-04603-6",
-    "https://doi.org/10.48550/arXiv.2403.12021"
+    "https://arxiv.org/abs/2403.12021",
+    "https://arxiv.org/abs/2612.19591",
+    "https://arxiv.org/abs/2602.22883"
    ],
    "hovertemplate": "<b>%{text}</b><br>T2: %{y} s<br>Year: %{x}<br><a href='%{customdata}' target='_blank'>Link</a><extra></extra>",
    "line": {
@@ -305,22 +316,31 @@
    "mode": "markers",
    "name": "Neutral atoms (T2)",
    "text": [
+    "Analysis of dephasing mechanisms in a standing wave dipole trap",
     "Fast Quantum State Control of a Single Trapped Neutral Atom",
     "A quantum processor based on coherent transport of entangled atom arrays",
     "Multi-qubit entanglement and algorithms on a neutral-atom quantum computer",
-    "A tweezer array with 6100 highly coherent atomic qubits"
+    "A tweezer array with 6100 highly coherent atomic qubits",
+    "A Continuously Reloaded Alkali-Alkaline-Earth Atom Array",
+    "Spin-Cat Qubit with Biased Noise in an Optical Tweezer Array"
    ],
    "x": [
-    2007,
-    2022,
-    2022,
-    2024
+    2004,
+    2006,
+    2021,
+    2021,
+    2024,
+    2026,
+    2026
    ],
    "y": [
+    0.1462,
     0.034,
     1.5,
     1.0,
-    12.6
+    12.6,
+    15.7,
+    0.094
    ],
    "type": "scatter",
    "textfont": {
@@ -339,15 +359,15 @@
     "width": 2
    },
    "mode": "lines",
-   "name": "Neutral atoms T2 fit (x2 every 2.4y)",
+   "name": "Neutral atoms T2 fit (x2 every 4.1y)",
    "showlegend": true,
    "x": [
-    2007,
-    2024
+    2004,
+    2026
    ],
    "y": [
-    0.02929798398979105,
-    4.12630852714783
+    0.0684227921264198,
+    2.755579873488358
    ],
    "type": "scatter",
    "textfont": {
@@ -388,8 +408,8 @@
    ],
    "x": [
     2015,
-    2016,
-    2018
+    2015,
+    2017
    ],
    "y": [
     8e-07,
@@ -413,15 +433,15 @@
     "width": 2
    },
    "mode": "lines",
-   "name": "Semiconductor T1 fit (x2 every 0.9y)",
+   "name": "Semiconductor T1 fit (x2 every 0.7y)",
    "showlegend": true,
    "x": [
     2015,
-    2018
+    2017
    ],
    "y": [
-    9.826570108668322e-07,
-    1.1082965594026632e-05
+    1.549193338482866e-06,
+    9.999999999999999e-06
    ],
    "type": "scatter",
    "textfont": {
@@ -475,6 +495,46 @@
   },
   {
    "customdata": [
+    "https://arxiv.org/abs/2507.11918"
+   ],
+   "hovertemplate": "<b>%{text}</b><br>T2: %{y} s<br>Year: %{x}<br><a href='%{customdata}' target='_blank'>Link</a><extra></extra>",
+   "line": {
+    "color": "#F7DC6F",
+    "dash": "dash",
+    "width": 3
+   },
+   "marker": {
+    "color": "#F7DC6F",
+    "line": {
+     "color": "#F7DC6F",
+     "width": 2
+    },
+    "size": 12,
+    "symbol": "circle-open"
+   },
+   "mode": "markers",
+   "name": "Semiconductor spins (T2)",
+   "text": [
+    "Simultaneous High-Fidelity Single-Qubit Gates in a Spin Qubit Array"
+   ],
+   "x": [
+    2025
+   ],
+   "y": [
+    6e-05
+   ],
+   "type": "scatter",
+   "textfont": {
+    "family": "Arial"
+   },
+   "hoverlabel": {
+    "font": {
+     "family": "Arial"
+    }
+   }
+  },
+  {
+   "customdata": [
     "https://arxiv.org/abs/cond-mat/9904003v1",
     "https://arxiv.org/abs/cond-mat/0111402",
     "https://arxiv.org/abs/cond-mat/0205343",
@@ -486,8 +546,8 @@
     "https://arxiv.org/abs/1105.4652",
     "https://arxiv.org/abs/1202.5533",
     "https://arxiv.org/abs/1303.4071",
-    "https://arxiv.org/abs/1412.2772",
     "https://www.nature.com/articles/nature13017",
+    "https://arxiv.org/abs/1412.2772",
     "https://arxiv.org/abs/1508.06299",
     "https://arxiv.org/abs/1601.05505",
     "https://arxiv.org/abs/1602.04768v1",
@@ -499,8 +559,10 @@
     "https://doi.org/10.1103/PRXQuantum.4.020350",
     "https://doi.org/10.1038/s41586-024-07294-3",
     "https://doi.org/10.1103/PhysRevX.14.021019",
+    "https://doi.org/10.1103/PhysRevApplied.23.044064",
     "https://doi.org/10.48550/arXiv.2407.18778",
-    "https://doi.org/10.1103/PhysRevApplied.23.044064"
+    "https://arxiv.org/abs/2612.10230",
+    "https://arxiv.org/abs/2612.10217"
    ],
    "hovertemplate": "<b>%{text}</b><br>T1: %{y} s<br>Year: %{x}<br><a href='%{customdata}' target='_blank'>Link</a><extra></extra>",
    "line": {
@@ -530,8 +592,8 @@
     "Observation of high coherence in Josephson junction qubits measured in a three-dimensional circuit QED architecture",
     "Superconducting qubit in waveguide cavity with coherence time approaching 0.1ms",
     "Improved superconducting qubit coherence using titanium nitride",
-    "Thermal and Residual Excited-State Population in a 3D Transmon Qubit",
     "Coherent suppression of electromagnetic dissipation due to superconducting quasiparticles",
+    "Thermal and Residual Excited-State Population in a 3D Transmon Qubit",
     "The Flux Qubit Revisited to Enhance Coherence and Reproducibility",
     "A Schrodinger Cat Living in Two Boxes",
     "Demonstrating Quantum Error Correction that Extends the Lifetime of Quantum Information",
@@ -543,8 +605,10 @@
     "One Hundred Second Bit-Flip Time in a Two-Photon Dissipative Oscillator",
     "Quantum control of a cat-qubit with bit-flip times exceeding ten seconds",
     "Autoparametric resonance extending the bit-flip time of a cat qubit up to 0.3 s",
+    "High-coherence fluxonium qubits manufactured with a wafer-scale-uniformity process",
     "Methods to achieve near-millisecond energy relaxation and dephasing times for a superconducting transmon qubit",
-    "High-coherence fluxonium qubits manufactured with a wafer-scale-uniformity process"
+    "Silicon dioxide-based Josephson junctions in superconducting qubits",
+    "High-fidelity single qubit gates enabled by high-coherence transmons in the charge sensitive regime"
    ],
    "x": [
     1999,
@@ -552,27 +616,29 @@
     2002,
     2003,
     2005,
-    2007,
     2008,
-    2010,
+    2008,
+    2011,
     2011,
     2012,
     2013,
     2014,
     2014,
     2015,
-    2015,
+    2016,
     2016,
     2018,
     2018,
+    2018,
     2019,
     2019,
-    2019,
+    2022,
+    2023,
     2023,
     2024,
     2024,
-    2024,
-    2025
+    2026,
+    2026
    ],
    "y": [
     2e-09,
@@ -586,8 +652,8 @@
     7e-05,
     7e-05,
     7e-05,
-    0.0001,
     0.001,
+    0.0001,
     4e-05,
     0.004,
     0.00015,
@@ -599,8 +665,10 @@
     127.0,
     15.0,
     0.3,
+    0.001168,
     0.000425,
-    0.001168
+    0.00252,
+    0.00272
    ],
    "type": "scatter",
    "textfont": {
@@ -619,15 +687,15 @@
     "width": 2
    },
    "mode": "lines",
-   "name": "Superconducting circuit T1 fit (x2 every 1.2y)",
+   "name": "Superconducting circuit T1 fit (x2 every 1.3y)",
    "showlegend": true,
    "x": [
     1999,
-    2025
+    2026
    ],
    "y": [
-    2.1137153957221258e-08,
-    0.09497130262943058
+    3.275826837205483e-08,
+    0.0795510967147318
    ],
    "type": "scatter",
    "textfont": {
@@ -652,16 +720,19 @@
     "https://arxiv.org/abs/1105.4652",
     "https://arxiv.org/abs/1202.5533",
     "https://arxiv.org/abs/1303.4071",
-    "https://arxiv.org/abs/1412.2772",
     "https://www.nature.com/articles/nature13017",
+    "https://arxiv.org/abs/1412.2772",
     "https://arxiv.org/abs/1508.06299",
     "https://arxiv.org/abs/1601.05505",
     "https://arxiv.org/abs/1803.00102",
     "https://arxiv.org/abs/1810.11006",
     "https://arxiv.org/abs/1805.09072",
     "https://doi.org/10.1038/s41586-024-07294-3",
+    "https://doi.org/10.1103/PhysRevApplied.23.044064",
     "https://doi.org/10.48550/arXiv.2407.18778",
-    "https://doi.org/10.1103/PhysRevApplied.23.044064"
+    "https://arxiv.org/abs/2510.19794",
+    "https://arxiv.org/abs/2612.10230",
+    "https://arxiv.org/abs/2612.10217"
    ],
    "hovertemplate": "<b>%{text}</b><br>T2: %{y} s<br>Year: %{x}<br><a href='%{customdata}' target='_blank'>Link</a><extra></extra>",
    "line": {
@@ -692,39 +763,45 @@
     "Observation of high coherence in Josephson junction qubits measured in a three-dimensional circuit QED architecture",
     "Superconducting qubit in waveguide cavity with coherence time approaching 0.1ms",
     "Improved superconducting qubit coherence using titanium nitride",
-    "Thermal and Residual Excited-State Population in a 3D Transmon Qubit",
     "Coherent suppression of electromagnetic dissipation due to superconducting quasiparticles",
+    "Thermal and Residual Excited-State Population in a 3D Transmon Qubit",
     "The Flux Qubit Revisited to Enhance Coherence and Reproducibility",
     "A Schrodinger Cat Living in Two Boxes",
     "Fault-tolerant detection of a quantum error",
     "The high-coherence fluxonium qubit",
     "Demonstration of quantum error correction and universal gate set on a binomial bosonic logical qubit",
     "Quantum control of a cat-qubit with bit-flip times exceeding ten seconds",
+    "High-coherence fluxonium qubits manufactured with a wafer-scale-uniformity process",
     "Methods to achieve near-millisecond energy relaxation and dephasing times for a superconducting transmon qubit",
-    "High-coherence fluxonium qubits manufactured with a wafer-scale-uniformity process"
+    "Passive quantum error correction of photon loss at breakeven",
+    "Silicon dioxide-based Josephson junctions in superconducting qubits",
+    "High-fidelity single qubit gates enabled by high-coherence transmons in the charge sensitive regime"
    ],
    "x": [
     2001,
     2002,
     2003,
     2005,
-    2007,
+    2008,
     2008,
     2009,
-    2010,
+    2011,
     2011,
     2012,
     2013,
     2014,
     2014,
     2015,
-    2015,
+    2016,
     2018,
     2018,
-    2019,
+    2018,
+    2023,
     2024,
     2024,
-    2025
+    2025,
+    2026,
+    2026
    ],
    "y": [
     5e-09,
@@ -738,16 +815,19 @@
     1.5e-05,
     9.5e-05,
     7e-05,
-    0.0002,
     2e-05,
+    0.0002,
     8.5e-05,
     0.001,
     0.0014,
     0.0003,
     0.0001,
     5e-07,
+    0.000943,
     0.000541,
-    0.000943
+    0.000196,
+    0.00082,
+    0.00266
    ],
    "type": "scatter",
    "textfont": {
@@ -770,11 +850,11 @@
    "showlegend": true,
    "x": [
     2001,
-    2025
+    2026
    ],
    "y": [
-    2.686356211585792e-07,
-    0.0011274123294286627
+    2.423298556786738e-07,
+    0.0015051310429457282
    ],
    "type": "scatter",
    "textfont": {

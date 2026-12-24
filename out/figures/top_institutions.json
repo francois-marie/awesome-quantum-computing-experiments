@@ -1,0 +1,137 @@
+{
+ "name": "top_institutions",
+ "data": [
+  {
+   "customdata": [
+    "<b>Google Quantum AI</b><br>8 papers, 8 as lead group<br>Company",
+    "<b>IBM Research</b><br>12 papers, 10 as lead group<br>Company"
+   ],
+   "hovertemplate": "%{customdata}<extra></extra>",
+   "marker": {
+    "color": "#2563EB"
+   },
+   "name": "Company",
+   "orientation": "h",
+   "x": [
+    8,
+    12
+   ],
+   "y": [
+    "Google Quantum AI",
+    "IBM Research"
+   ],
+   "type": "bar",
+   "textfont": {
+    "family": "Arial"
+   },
+   "hoverlabel": {
+    "font": {
+     "family": "Arial"
+    }
+   }
+  },
+  {
+   "customdata": [
+    "<b>UMass Amherst</b><br>9 papers, 1 as lead group<br>Academic",
+    "<b>Jülich</b><br>9 papers, 1 as lead group<br>Academic",
+    "<b>UCSB</b><br>9 papers, 4 as lead group<br>Academic",
+    "<b>Caltech</b><br>9 papers, 5 as lead group<br>Academic",
+    "<b>USTC</b><br>10 papers, 8 as lead group<br>Academic",
+    "<b>NIST</b><br>11 papers, 8 as lead group<br>Academic",
+    "<b>Yale</b><br>11 papers, 9 as lead group<br>Academic",
+    "<b>Austrian Academy of Sciences</b><br>12 papers, 0 as lead group<br>Academic",
+    "<b>CNRS</b><br>13 papers, 0 as lead group<br>Academic",
+    "<b>Innsbruck</b><br>13 papers, 8 as lead group<br>Academic",
+    "<b>Harvard</b><br>13 papers, 10 as lead group<br>Academic",
+    "<b>MIT</b><br>17 papers, 6 as lead group<br>Academic",
+    "<b>Delft</b><br>17 papers, 13 as lead group<br>Academic"
+   ],
+   "hovertemplate": "%{customdata}<extra></extra>",
+   "marker": {
+    "color": "#16A34A"
+   },
+   "name": "Academic",
+   "orientation": "h",
+   "x": [
+    9,
+    9,
+    9,
+    9,
+    10,
+    11,
+    11,
+    12,
+    13,
+    13,
+    13,
+    17,
+    17
+   ],
+   "y": [
+    "UMass Amherst",
+    "Jülich",
+    "UCSB",
+    "Caltech",
+    "USTC",
+    "NIST",
+    "Yale",
+    "Austrian Academy of Sciences",
+    "CNRS",
+    "Innsbruck",
+    "Harvard",
+    "MIT",
+    "Delft"
+   ],
+   "type": "bar",
+   "textfont": {
+    "family": "Arial"
+   },
+   "hoverlabel": {
+    "font": {
+     "family": "Arial"
+    }
+   }
+  }
+ ],
+ "layout": {
+  "legend": {},
+  "showlegend": true,
+  "title": {
+   "font": {
+    "color": "#2F3136",
+    "size": 16,
+    "family": "Arial"
+   },
+   "text": "Top 15 Institutions by Papers (any author)"
+  },
+  "xaxis": {
+   "title": {
+    "text": "Number of Papers"
+   }
+  },
+  "yaxis": {
+   "categoryarray": [
+    "Google Quantum AI",
+    "UMass Amherst",
+    "Jülich",
+    "UCSB",
+    "Caltech",
+    "USTC",
+    "NIST",
+    "Yale",
+    "Austrian Academy of Sciences",
+    "IBM Research",
+    "CNRS",
+    "Innsbruck",
+    "Harvard",
+    "MIT",
+    "Delft"
+   ],
+   "categoryorder": "array",
+   "title": {
+    "text": ""
+   },
+   "type": "category"
+  }
+ }
+}

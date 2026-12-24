@@ -21,7 +21,7 @@
     2004,
     2011,
     2014,
-    2017,
+    2016,
     2020,
     2024,
     2025,
@@ -33,9 +33,9 @@
     7.0,
     4.0,
     9.0,
-    4.0,
-    4.0,
-    16.0
+    7.0,
+    8.0,
+    37.0
    ],
    "type": "scatter",
    "textfont": {
@@ -54,15 +54,15 @@
     "width": 2
    },
    "mode": "lines",
-   "name": "Ion traps fit (×2 every 16.6y)",
+   "name": "Ion traps fit (×2 every 8.6y)",
    "showlegend": true,
    "x": [
     2004,
     2026
    ],
    "y": [
-    2.9694074797627024,
-    7.46126360985949
+    2.2956783869796014,
+    13.548072279046377
    ],
    "type": "scatter",
    "textfont": {
@@ -156,9 +156,38 @@
    "mode": "lines+markers",
    "name": "NV centers",
    "x": [
-    2014
+    2013,
+    2015
    ],
    "y": [
+    3.0,
+    3.0
+   ],
+   "type": "scatter",
+   "textfont": {
+    "family": "Arial"
+   },
+   "hoverlabel": {
+    "font": {
+     "family": "Arial"
+    }
+   }
+  },
+  {
+   "line": {
+    "color": "#E74C3C",
+    "dash": "dot",
+    "width": 2
+   },
+   "mode": "lines",
+   "name": "NV centers fit (×2 every infy)",
+   "showlegend": true,
+   "x": [
+    2013,
+    2015
+   ],
+   "y": [
+    3.0,
     3.0
    ],
    "type": "scatter",
@@ -190,12 +219,16 @@
    "x": [
     2021,
     2023,
-    2024
+    2024,
+    2025,
+    2026
    ],
    "y": [
     16.0,
     49.0,
-    17.0
+    17.0,
+    25.0,
+    32.0
    ],
    "type": "scatter",
    "textfont": {
@@ -214,15 +247,15 @@
     "width": 2
    },
    "mode": "lines",
-   "name": "Neutral atoms fit (×2 every 7.1y)",
+   "name": "Neutral atoms fit (×2 every 8.7y)",
    "showlegend": true,
    "x": [
     2021,
-    2024
+    2026
    ],
    "y": [
-    20.161269242261454,
-    26.992598503134452
+    20.363249770762454,
+    30.30877257148419
    ],
    "type": "scatter",
    "textfont": {
@@ -252,13 +285,11 @@
    "name": "Photons",
    "x": [
     2014,
-    2020,
-    2022
+    2020
    ],
    "y": [
     4.0,
-    9.0,
-    4.0
+    9.0
    ],
    "type": "scatter",
    "textfont": {
@@ -277,15 +308,76 @@
     "width": 2
    },
    "mode": "lines",
-   "name": "Photons fit (×2 every 22.2y)",
+   "name": "Photons fit (×2 every 5.1y)",
    "showlegend": true,
    "x": [
     2014,
-    2022
+    2020
    ],
    "y": [
-    4.531499299474124,
-    5.815750529753256
+    4.000000000000001,
+    9.000000000000007
+   ],
+   "type": "scatter",
+   "textfont": {
+    "family": "Arial"
+   },
+   "hoverlabel": {
+    "font": {
+     "family": "Arial"
+    }
+   }
+  },
+  {
+   "hovertemplate": "<b>%{y}</b> data qubits<br>Year: %{x}<br>Platform: Semiconductor spins<extra></extra>",
+   "line": {
+    "color": "#F7DC6F",
+    "width": 3
+   },
+   "marker": {
+    "color": "#F7DC6F",
+    "line": {
+     "color": "white",
+     "width": 2
+    },
+    "size": 12
+   },
+   "mode": "lines+markers",
+   "name": "Semiconductor spins",
+   "x": [
+    2025,
+    2026
+   ],
+   "y": [
+    2.0,
+    9.0
+   ],
+   "type": "scatter",
+   "textfont": {
+    "family": "Arial"
+   },
+   "hoverlabel": {
+    "font": {
+     "family": "Arial"
+    }
+   }
+  },
+  {
+   "line": {
+    "color": "#F7DC6F",
+    "dash": "dot",
+    "width": 2
+   },
+   "mode": "lines",
+   "name": "Semiconductor spins fit (×2 every 0.5y)",
+   "showlegend": true,
+   "x": [
+    2025,
+    2026
+   ],
+   "y": [
+    1.9999999999993459,
+    8.999999999996472
    ],
    "type": "scatter",
    "textfont": {
@@ -314,10 +406,8 @@
    "mode": "lines+markers",
    "name": "Superconducting circuit",
    "x": [
-    2012,
+    2011,
     2014,
-    2015,
-    2016,
     2017,
     2018,
     2019,
@@ -326,20 +416,20 @@
     2022,
     2023,
     2024,
-    2025
+    2025,
+    2026
    ],
    "y": [
     3.0,
     5.0,
-    3.0,
-    3.0,
-    4.0,
     8.0,
+    4.0,
     5.0,
     22.0,
-    9.0,
-    4.0,
+    11.0,
     25.0,
+    4.0,
+    49.0,
     49.0,
     25.0
    ],
@@ -360,15 +450,15 @@
     "width": 2
    },
    "mode": "lines",
-   "name": "Superconducting circuit fit (×2 every 3.6y)",
+   "name": "Superconducting circuit fit (×2 every 4.1y)",
    "showlegend": true,
    "x": [
-    2012,
-    2025
+    2011,
+    2026
    ],
    "y": [
-    2.1350228246468856,
-    25.33022620451708
+    2.4590502026276857,
+    30.302794297013854
    ],
    "type": "scatter",
    "textfont": {

@@ -6,13 +6,15 @@
     "<b>Platform: Ion traps</b><br>Year: 2004<br>Experiments: 1",
     "<b>Platform: Ion traps</b><br>Year: 2011<br>Experiments: 1",
     "<b>Platform: Ion traps</b><br>Year: 2014<br>Experiments: 1",
-    "<b>Platform: Ion traps</b><br>Year: 2017<br>Experiments: 1",
-    "<b>Platform: Ion traps</b><br>Year: 2017<br>Experiments: 1",
+    "<b>Platform: Ion traps</b><br>Year: 2016<br>Experiments: 1",
+    "<b>Platform: Ion traps</b><br>Year: 2016<br>Experiments: 1",
     "<b>Platform: Ion traps</b><br>Year: 2020<br>Experiments: 1",
     "<b>Platform: Ion traps</b><br>Year: 2024<br>Experiments: 1",
+    "<b>Platform: Ion traps</b><br>Year: 2024<br>Experiments: 1",
     "<b>Platform: Ion traps</b><br>Year: 2025<br>Experiments: 1",
+    "<b>Platform: Ion traps</b><br>Year: 2025<br>Experiments: 2",
     "<b>Platform: Ion traps</b><br>Year: 2026<br>Experiments: 1",
-    "<b>Platform: Ion traps</b><br>Year: 2026<br>Experiments: 1"
+    "<b>Platform: Ion traps</b><br>Year: 2026<br>Experiments: 5"
    ],
    "hovertemplate": "%{customdata}<extra></extra>",
    "marker": {
@@ -32,7 +34,9 @@
      20.0,
      20.0,
      20.0,
-     20.0
+     28.284271247461902,
+     20.0,
+     44.721359549995796
     ]
    },
    "mode": "markers",
@@ -41,25 +45,29 @@
     "2004",
     "2011",
     "2014",
-    "2017",
-    "2017",
+    "2016",
+    "2016",
     "2020",
     "2024",
+    "2024",
+    "2025",
     "2025",
     "2026",
     "2026"
    ],
    "y": [
-    5.7,
-    5.7,
-    3.7,
-    3.7,
+    6.7,
+    6.7,
     4.7,
+    4.7,
+    5.7,
     -0.3,
     4.7,
+    5.7,
     4.7,
-    1.7,
-    3.7
+    5.7,
+    2.7,
+    4.7
    ],
    "type": "scatter",
    "textfont": {
@@ -102,10 +110,10 @@
     "2012"
    ],
    "y": [
-    5.82,
-    7.82,
-    5.82,
-    7.82
+    6.8,
+    8.8,
+    6.8,
+    8.8
    ],
    "type": "scatter",
    "textfont": {
@@ -119,7 +127,8 @@
   },
   {
    "customdata": [
-    "<b>Platform: NV centers</b><br>Year: 2014<br>Experiments: 1"
+    "<b>Platform: NV centers</b><br>Year: 2013<br>Experiments: 1",
+    "<b>Platform: NV centers</b><br>Year: 2015<br>Experiments: 1"
    ],
    "hovertemplate": "%{customdata}<extra></extra>",
    "marker": {
@@ -130,16 +139,19 @@
     },
     "opacity": 0.8,
     "size": [
+     20.0,
      20.0
     ]
    },
    "mode": "markers",
    "name": "NV centers",
    "x": [
-    "2014"
+    "2013",
+    "2015"
    ],
    "y": [
-    5.94
+    6.9,
+    6.9
    ],
    "type": "scatter",
    "textfont": {
@@ -160,7 +172,13 @@
     "<b>Platform: Neutral atoms</b><br>Year: 2023<br>Experiments: 1",
     "<b>Platform: Neutral atoms</b><br>Year: 2024<br>Experiments: 1",
     "<b>Platform: Neutral atoms</b><br>Year: 2024<br>Experiments: 1",
-    "<b>Platform: Neutral atoms</b><br>Year: 2024<br>Experiments: 2"
+    "<b>Platform: Neutral atoms</b><br>Year: 2024<br>Experiments: 2",
+    "<b>Platform: Neutral atoms</b><br>Year: 2025<br>Experiments: 1",
+    "<b>Platform: Neutral atoms</b><br>Year: 2025<br>Experiments: 1",
+    "<b>Platform: Neutral atoms</b><br>Year: 2026<br>Experiments: 1",
+    "<b>Platform: Neutral atoms</b><br>Year: 2026<br>Experiments: 2",
+    "<b>Platform: Neutral atoms</b><br>Year: 2026<br>Experiments: 1",
+    "<b>Platform: Neutral atoms</b><br>Year: 2026<br>Experiments: 1"
    ],
    "hovertemplate": "%{customdata}<extra></extra>",
    "marker": {
@@ -178,7 +196,13 @@
      20.0,
      20.0,
      20.0,
-     28.284271247461902
+     28.284271247461902,
+     20.0,
+     20.0,
+     20.0,
+     28.284271247461902,
+     20.0,
+     20.0
     ]
    },
    "mode": "markers",
@@ -191,17 +215,29 @@
     "2023",
     "2024",
     "2024",
-    "2024"
+    "2024",
+    "2025",
+    "2025",
+    "2026",
+    "2026",
+    "2026",
+    "2026"
    ],
    "y": [
-    3.06,
-    4.06,
-    7.06,
-    4.06,
-    7.06,
-    0.06,
-    4.06,
-    5.06
+    4.0,
+    5.0,
+    8.0,
+    5.0,
+    8.0,
+    0.0,
+    5.0,
+    6.0,
+    7.0,
+    8.0,
+    5.0,
+    6.0,
+    7.0,
+    8.0
    ],
    "type": "scatter",
    "textfont": {
@@ -217,7 +253,7 @@
    "customdata": [
     "<b>Platform: Photons</b><br>Year: 2014<br>Experiments: 1",
     "<b>Platform: Photons</b><br>Year: 2020<br>Experiments: 1",
-    "<b>Platform: Photons</b><br>Year: 2022<br>Experiments: 1"
+    "<b>Platform: Photons</b><br>Year: 2020<br>Experiments: 1"
    ],
    "hovertemplate": "%{customdata}<extra></extra>",
    "marker": {
@@ -238,12 +274,12 @@
    "x": [
     "2014",
     "2020",
-    "2022"
+    "2020"
    ],
    "y": [
-    7.18,
-    0.18,
-    5.18
+    8.1,
+    0.09999999999999998,
+    6.1
    ],
    "type": "scatter",
    "textfont": {
@@ -257,33 +293,84 @@
   },
   {
    "customdata": [
-    "<b>Platform: Superconducting circuit</b><br>Year: 2012<br>Experiments: 1",
+    "<b>Platform: Semiconductor spins</b><br>Year: 2025<br>Experiments: 1",
+    "<b>Platform: Semiconductor spins</b><br>Year: 2026<br>Experiments: 1",
+    "<b>Platform: Semiconductor spins</b><br>Year: 2026<br>Experiments: 1",
+    "<b>Platform: Semiconductor spins</b><br>Year: 2026<br>Experiments: 2",
+    "<b>Platform: Semiconductor spins</b><br>Year: 2026<br>Experiments: 1"
+   ],
+   "hovertemplate": "%{customdata}<extra></extra>",
+   "marker": {
+    "color": "#F7DC6F",
+    "line": {
+     "color": "white",
+     "width": 1.5
+    },
+    "opacity": 0.8,
+    "size": [
+     20.0,
+     20.0,
+     20.0,
+     28.284271247461902,
+     20.0
+    ]
+   },
+   "mode": "markers",
+   "name": "Semiconductor spins",
+   "x": [
+    "2025",
+    "2026",
+    "2026",
+    "2026",
+    "2026"
+   ],
+   "y": [
+    1.2,
+    0.19999999999999996,
+    5.2,
+    7.2,
+    8.2
+   ],
+   "type": "scatter",
+   "textfont": {
+    "family": "Arial"
+   },
+   "hoverlabel": {
+    "font": {
+     "family": "Arial"
+    }
+   }
+  },
+  {
+   "customdata": [
+    "<b>Platform: Superconducting circuit</b><br>Year: 2011<br>Experiments: 1",
     "<b>Platform: Superconducting circuit</b><br>Year: 2014<br>Experiments: 1",
-    "<b>Platform: Superconducting circuit</b><br>Year: 2015<br>Experiments: 1",
-    "<b>Platform: Superconducting circuit</b><br>Year: 2015<br>Experiments: 1",
-    "<b>Platform: Superconducting circuit</b><br>Year: 2016<br>Experiments: 1",
+    "<b>Platform: Superconducting circuit</b><br>Year: 2014<br>Experiments: 2",
     "<b>Platform: Superconducting circuit</b><br>Year: 2017<br>Experiments: 1",
+    "<b>Platform: Superconducting circuit</b><br>Year: 2017<br>Experiments: 3",
     "<b>Platform: Superconducting circuit</b><br>Year: 2017<br>Experiments: 1",
-    "<b>Platform: Superconducting circuit</b><br>Year: 2018<br>Experiments: 3",
-    "<b>Platform: Superconducting circuit</b><br>Year: 2018<br>Experiments: 1",
+    "<b>Platform: Superconducting circuit</b><br>Year: 2018<br>Experiments: 2",
+    "<b>Platform: Superconducting circuit</b><br>Year: 2019<br>Experiments: 2",
     "<b>Platform: Superconducting circuit</b><br>Year: 2019<br>Experiments: 1",
     "<b>Platform: Superconducting circuit</b><br>Year: 2019<br>Experiments: 1",
     "<b>Platform: Superconducting circuit</b><br>Year: 2019<br>Experiments: 1",
     "<b>Platform: Superconducting circuit</b><br>Year: 2020<br>Experiments: 1",
-    "<b>Platform: Superconducting circuit</b><br>Year: 2020<br>Experiments: 3",
-    "<b>Platform: Superconducting circuit</b><br>Year: 2020<br>Experiments: 2",
     "<b>Platform: Superconducting circuit</b><br>Year: 2020<br>Experiments: 1",
+    "<b>Platform: Superconducting circuit</b><br>Year: 2021<br>Experiments: 2",
     "<b>Platform: Superconducting circuit</b><br>Year: 2021<br>Experiments: 1",
-    "<b>Platform: Superconducting circuit</b><br>Year: 2021<br>Experiments: 1",
+    "<b>Platform: Superconducting circuit</b><br>Year: 2021<br>Experiments: 2",
+    "<b>Platform: Superconducting circuit</b><br>Year: 2022<br>Experiments: 1",
+    "<b>Platform: Superconducting circuit</b><br>Year: 2022<br>Experiments: 1",
     "<b>Platform: Superconducting circuit</b><br>Year: 2022<br>Experiments: 1",
     "<b>Platform: Superconducting circuit</b><br>Year: 2023<br>Experiments: 1",
-    "<b>Platform: Superconducting circuit</b><br>Year: 2023<br>Experiments: 1",
-    "<b>Platform: Superconducting circuit</b><br>Year: 2024<br>Experiments: 1",
     "<b>Platform: Superconducting circuit</b><br>Year: 2024<br>Experiments: 1",
     "<b>Platform: Superconducting circuit</b><br>Year: 2024<br>Experiments: 2",
     "<b>Platform: Superconducting circuit</b><br>Year: 2024<br>Experiments: 2",
     "<b>Platform: Superconducting circuit</b><br>Year: 2025<br>Experiments: 1",
-    "<b>Platform: Superconducting circuit</b><br>Year: 2025<br>Experiments: 1"
+    "<b>Platform: Superconducting circuit</b><br>Year: 2025<br>Experiments: 1",
+    "<b>Platform: Superconducting circuit</b><br>Year: 2025<br>Experiments: 5",
+    "<b>Platform: Superconducting circuit</b><br>Year: 2026<br>Experiments: 1",
+    "<b>Platform: Superconducting circuit</b><br>Year: 2026<br>Experiments: 6"
    ],
    "hovertemplate": "%{customdata}<extra></extra>",
    "marker": {
@@ -296,92 +383,95 @@
     "size": [
      20.0,
      20.0,
-     20.0,
-     20.0,
-     20.0,
-     20.0,
+     28.284271247461902,
      20.0,
      34.64101615137754,
      20.0,
-     20.0,
-     20.0,
-     20.0,
-     20.0,
-     34.64101615137754,
      28.284271247461902,
-     20.0,
-     20.0,
-     20.0,
+     28.284271247461902,
      20.0,
      20.0,
      20.0,
      20.0,
      20.0,
      28.284271247461902,
+     20.0,
      28.284271247461902,
      20.0,
-     20.0
+     20.0,
+     20.0,
+     20.0,
+     20.0,
+     28.284271247461902,
+     28.284271247461902,
+     20.0,
+     20.0,
+     44.721359549995796,
+     20.0,
+     48.98979485566356
     ]
    },
    "mode": "markers",
    "name": "Superconducting circuit",
    "x": [
-    "2012",
+    "2011",
     "2014",
-    "2015",
-    "2015",
-    "2016",
+    "2014",
     "2017",
     "2017",
-    "2018",
+    "2017",
     "2018",
     "2019",
     "2019",
     "2019",
+    "2019",
     "2020",
     "2020",
-    "2020",
-    "2020",
+    "2021",
     "2021",
     "2021",
     "2022",
+    "2022",
+    "2022",
     "2023",
-    "2023",
-    "2024",
     "2024",
     "2024",
     "2024",
     "2025",
-    "2025"
+    "2025",
+    "2025",
+    "2026",
+    "2026"
    ],
    "y": [
+    7.3,
+    1.3,
+    7.3,
+    5.3,
     6.3,
+    7.3,
     6.3,
     1.3,
     6.3,
-    6.3,
-    4.3,
-    5.3,
-    5.3,
-    6.3,
-    1.3,
-    5.3,
     8.3,
-    1.3,
-    5.3,
+    9.3,
     6.3,
     7.3,
-    5.3,
-    7.3,
-    5.3,
     6.3,
     7.3,
-    4.3,
-    5.3,
+    8.3,
     6.3,
     7.3,
-    4.3,
-    7.3
+    8.3,
+    6.3,
+    5.3,
+    7.3,
+    8.3,
+    5.3,
+    7.3,
+    8.3,
+    2.3,
+    8.3
    ],
    "type": "scatter",
    "textfont": {
@@ -433,7 +523,7 @@
      "width": 1.5
     },
     "opacity": 0.7,
-    "size": 34.64101615137754
+    "size": 44.721359549995796
    },
    "mode": "markers",
    "showlegend": false,
@@ -443,6 +533,37 @@
    "xaxis": "x2",
    "y": [
     0.65
+   ],
+   "yaxis": "y2",
+   "type": "scatter",
+   "textfont": {
+    "family": "Arial"
+   },
+   "hoverlabel": {
+    "font": {
+     "family": "Arial"
+    }
+   }
+  },
+  {
+   "hoverinfo": "skip",
+   "marker": {
+    "color": "gray",
+    "line": {
+     "color": "white",
+     "width": 1.5
+    },
+    "opacity": 0.7,
+    "size": 48.98979485566356
+   },
+   "mode": "markers",
+   "showlegend": false,
+   "x": [
+    0.15
+   ],
+   "xaxis": "x2",
+   "y": [
+    0.8
    ],
    "yaxis": "y2",
    "type": "scatter",
@@ -482,6 +603,7 @@
     "2004",
     "2011",
     "2012",
+    "2013",
     "2014",
     "2015",
     "2016",
@@ -510,11 +632,13 @@
     5,
     6,
     7,
-    8
+    8,
+    9
    ],
    "ticktext": [
     "Bacon-Shor Code",
     "Bell State",
+    "Bivariate Bicycle Code",
     "Carbon Code",
     "Cluster State",
     "Color Code",
@@ -546,11 +670,25 @@
      "size": 10
     },
     "showarrow": false,
-    "text": "3 exps",
+    "text": "5 exps",
     "x": 0.22999999999999998,
     "xanchor": "left",
     "xref": "x2",
     "y": 0.65,
+    "yanchor": "middle",
+    "yref": "y2"
+   },
+   {
+    "font": {
+     "color": "black",
+     "size": 10
+    },
+    "showarrow": false,
+    "text": "6 exps",
+    "x": 0.22999999999999998,
+    "xanchor": "left",
+    "xref": "x2",
+    "y": 0.8,
     "yanchor": "middle",
     "yref": "y2"
    },
