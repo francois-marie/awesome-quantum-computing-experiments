@@ -80,7 +80,7 @@ make test
 
 1. Update documentation for any new features
 2. Add tests for new functionality
-3. Update the README.md if needed
+3. Leave `README.md` and `out/` out of the PR: CI regenerates them on `main`
 4. Ensure all tests pass
 5. Submit a pull request with a clear description of changes
 

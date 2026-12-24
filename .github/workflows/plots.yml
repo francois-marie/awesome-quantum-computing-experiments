@@ -6,20 +6,31 @@ on:
       - main
     paths:
       - 'data/*.csv'
-      - 'src/plotting/**'
+      - 'src/**'
       - 'config.yaml'
       - 'scripts/fetch_research_groups.py'
       - '.github/workflows/plots.yml'
   workflow_dispatch:
 
+# One run at a time. A newer push may replace a waiting run, which loses nothing:
+# every run regenerates everything from the latest commit.
+concurrency:
+  group: generate-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   generate-plots:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
 
     steps:
     - uses: actions/checkout@v4
+      with:
+        # The branch tip, not the pushed commit: an earlier run may have added to it.
+        ref: ${{ github.ref_name }}
+        # Deploy keys are the only actor allowed to push to main without a PR.
+        ssh-key: ${{ secrets.GENERATED_FILES_DEPLOY_KEY }}
 
     - name: Detect changed paths
       uses: dorny/paths-filter@v3
@@ -36,13 +47,6 @@ jobs:
             - 'data/qubit_count.csv'
           physical_qubits:
             - 'data/physical_qubits.csv'
-          research_groups:
-            - 'data/research_groups.csv'
-          shared:
-            - 'config.yaml'
-            - 'src/plotting/base.py'
-            - 'src/plotting/export_utils.py'
-            - '.github/workflows/plots.yml'
 
     - name: Set up Python
       uses: actions/setup-python@v4
@@ -68,39 +72,8 @@ jobs:
       continue-on-error: true
       run: make groups
 
-    - name: Generate all plots (shared code changed)
-      if: steps.filter.outputs.shared == 'true'
-      run: make plots
-
-    - name: Generate affected plots only
-      if: steps.filter.outputs.shared != 'true'
-      env:
-        PYTHONPATH: ${{ github.workspace }}
-      run: |
-        CSV_ARGS=""
-        if [ "${{ steps.filter.outputs.qec_exp }}" = "true" ]; then
-          CSV_ARGS="$CSV_ARGS data/qec_exp.csv"
-        fi
-        if [ "${{ steps.filter.outputs.msd_exp }}" = "true" ]; then
-          CSV_ARGS="$CSV_ARGS data/msd_exp.csv"
-        fi
-        if [ "${{ steps.filter.outputs.entangled }}" = "true" ]; then
-          CSV_ARGS="$CSV_ARGS data/entangled_state_error_exp.csv"
-        fi
-        if [ "${{ steps.filter.outputs.qubit_count }}" = "true" ]; then
-          CSV_ARGS="$CSV_ARGS data/qubit_count.csv"
-        fi
-        if [ "${{ steps.filter.outputs.physical_qubits }}" = "true" ]; then
-          CSV_ARGS="$CSV_ARGS data/physical_qubits.csv"
-        fi
-        if [ "${{ steps.filter.outputs.research_groups }}" = "true" ] || ! git diff --quiet -- data/research_groups.csv; then
-          CSV_ARGS="$CSV_ARGS data/research_groups.csv"
-        fi
-        if [ -z "$CSV_ARGS" ]; then
-          echo "No data CSV changes detected; skipping plot generation."
-          exit 0
-        fi
-        python scripts/run_plot_modules.py --csv $CSV_ARGS
+    - name: Generate README and all plots
+      run: make readme plots
 
     - name: Write figures manifest
       # Hashes of the data CSVs. Netlify only builds on commits touching
@@ -108,17 +81,19 @@ jobs:
       # figures are regenerated (tables and plots update together).
       run: python scripts/write_figures_manifest.py
 
-    - name: Commit regenerated figures (JSON, PNG, PDF) and research groups
+    - name: Commit regenerated README, figures (JSON, PNG, PDF) and research groups
       # The website (site/) reads out/figures/*.json at build time and the
-      # README embeds out/png/*.png, so both are committed back to main.
+      # README embeds out/png/*.png, so all of it is committed back.
+      env:
+        BRANCH: ${{ github.ref_name }}
       run: |
-        git add out/figures out/png out/pdf out/fitting_stats data/research_groups.csv
+        git add README.md out/figures out/png out/pdf out/fitting_stats data/research_groups.csv
         if git diff --cached --quiet; then
           echo "Figures already up to date."
           exit 0
         fi
         git config user.name "github-actions[bot]"
         git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-        git commit -m "Auto-regenerate figures from CSV data"
-        git pull --rebase origin main
-        git push origin HEAD:main
+        git commit -m "Auto-regenerate README and figures from CSV data"
+        git pull --rebase origin "$BRANCH"
+        git push origin "HEAD:$BRANCH"
