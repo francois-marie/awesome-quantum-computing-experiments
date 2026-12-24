@@ -63,7 +63,25 @@ jobs:
       run: python -m src.plotting.highlight_runner /tmp/highlights.json
 
     - name: Deploy highlight PNGs to gh-pages-assets
+      id: deploy
+      continue-on-error: true
       if: steps.diff.outputs.has_changes == 'true'
+      uses: peaceiris/actions-gh-pages@v4
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        publish_dir: ./out/png/highlights
+        publish_branch: gh-pages-assets
+        destination_dir: previews/pr-${{ github.event.pull_request.number }}
+        keep_files: true
+        commit_message: "Update PR preview plots for #${{ github.event.pull_request.number }}"
+
+    - name: Wait before retrying the upload
+      # The push is refused when another PR uploads its previews at the same moment.
+      if: steps.deploy.outcome == 'failure'
+      run: sleep $((RANDOM % 40 + 5))
+
+    - name: Deploy highlight PNGs to gh-pages-assets (retry)
+      if: steps.deploy.outcome == 'failure'
       uses: peaceiris/actions-gh-pages@v4
       with:
         github_token: ${{ secrets.GITHUB_TOKEN }}
